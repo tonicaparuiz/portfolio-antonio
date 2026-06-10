@@ -1,0 +1,732 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- SEO Meta Tags -->
+    <title>Antonio Caparrós | Desarrollador de Software</title>
+    <meta name="description" content="Portfolio profesional de Antonio Caparrós, Desarrollador de Software enfocado en especialización Full Stack (Java, C#, Angular, React) y creación de nuevas soluciones tecnológicas.">
+    <meta name="keywords" content="Antonio Caparrós, Antonio Caparrós Ruiz, desarrollador full stack, programador full stack, Java, C#, Angular, React, portfolio, Almería, España">
+    <meta name="author" content="Antonio Caparrós">
+    <meta name="robots" content="index, follow">
+
+    <!-- Open Graph / Facebook / LinkedIn -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Antonio Caparrós | Desarrollador de Software">
+    <meta property="og:description" content="Especializado en desarrollo Full Stack (Java, C#, Angular, React). Explora mis proyectos, trayectoria y objetivos profesionales.">
+    <meta property="og:image" content="img/foto.jpg">
+    <meta property="og:site_name" content="Portfolio de Antonio Caparrós">
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Antonio Caparrós | Desarrollador de Software">
+    <meta name="twitter:description" content="Especializado en desarrollo Full Stack (Java, C#, Angular, React). Explora mis proyectos, trayectoria y objetivos profesionales.">
+    <meta name="twitter:image" content="img/foto.jpg">
+
+    <!-- Favicon (Emoji de Programación) -->
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>💻</text></svg>">
+
+    <link rel="stylesheet" href="css/style.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+
+</head>
+
+<body>
+
+    <div id="particles-js"></div>
+
+    <header>
+
+        <nav>
+
+            <h2>Antonio Caparrós</h2>
+
+            <ul>
+                <li><a href="#sobre">Sobre mí</a></li>
+                <li><a href="#experiencia">Experiencia</a></li>
+                <li><a href="#proyectos">Proyectos</a></li>
+                <li><a href="#skills">Tecnologías</a></li>
+                <li><a href="#contacto">Contacto</a></li>
+            </ul>
+
+        </nav>
+
+    </header>
+
+    <section class="hero">
+
+        <div class="hero-content">
+
+            <img src="img/foto.jpg" alt="Antonio" class="profile-img">
+
+            <h1>Antonio Caparrós</h1>
+
+            <h2 id="typing"></h2>
+
+            <p>
+                Técnico de Sistemas y Desarrollador especializado
+                en mantenimiento de aplicaciones bancarias,
+                COBOL, SQL y testing automatizado.
+            </p>
+
+            <div class="hero-tags">
+
+                <span><i data-lucide="landmark" class="hero-icon"></i> Banca</span>
+                <span><i data-lucide="cpu" class="hero-icon"></i> COBOL</span>
+                <span><i data-lucide="database" class="hero-icon"></i> SQL</span>
+                <span><i data-lucide="bot" class="hero-icon"></i> IA</span>
+                <span><i data-lucide="test-tube" class="hero-icon"></i> Testing</span>
+
+            </div>
+
+            <div class="buttons">
+
+                <a href="#contacto" class="btn">
+                    Contactar
+                </a>
+
+                <a href="assets/antonio_caparros_curriculum.pdf" class="btn-outline">
+                    Descargar CV
+                </a>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <section class="profile-summary hidden">
+
+        <div class="summary-grid">
+
+            <div class="summary-item">
+                <span class="summary-icon"><i data-lucide="map-pin"></i></span>
+                <h3>Ubicación</h3>
+                <p>Almería, España</p>
+            </div>
+
+            <div class="summary-item">
+                <span class="summary-icon"><i data-lucide="graduation-cap"></i></span>
+                <h3>Formación</h3>
+                <p>DAW + DAM</p>
+            </div>
+
+            <div class="summary-item">
+                <span class="summary-icon"><i data-lucide="building-2"></i></span>
+                <h3>Empresa Actual</h3>
+                <p>Viewnext</p>
+            </div>
+
+            <div class="summary-item">
+                <span class="summary-icon"><i data-lucide="car"></i></span>
+                <h3>Movilidad</h3>
+                <p>Carnet B y vehículo propio</p>
+            </div>
+
+        </div>
+
+    </section>
+
+    <section class="stats">
+
+        <div class="stat">
+            <h3 class="counter" data-target="2">0</h3>
+            <p>Años experiencia</p>
+        </div>
+
+        <div class="stat">
+            <h3 class="counter" data-target="15">0</h3>
+            <p>Tecnologías</p>
+        </div>
+
+        <div class="stat">
+            <h3 class="counter" data-target="7">0</h3>
+            <p>Certificaciones</p>
+        </div>
+
+    </section>
+
+    <section id="sobre" class="hidden">
+
+        <h2>Sobre mí</h2>
+
+        <div class="about-container">
+
+            <div class="about-text">
+
+                <p>
+                    Soy Antonio Caparrós Ruiz, Técnico Superior en Desarrollo de
+                    Aplicaciones Web y Desarrollo de Aplicaciones Multiplataforma.
+                </p>
+
+                <p>
+                    Mi experiencia profesional se centra actualmente en el sector
+                    bancario, participando en el mantenimiento y evolución de
+                    sistemas críticos de medios de pago para Cajamar.
+                </p>
+
+                <p>
+                    Me apasiona la resolución de problemas, el desarrollo de
+                    software y la automatización de procesos. Disfruto aprendiendo
+                    nuevas tecnologías y enfrentándome a retos técnicos que me
+                    permitan seguir creciendo profesionalmente.
+                </p>
+
+            </div>
+
+            <div class="about-highlights">
+
+                <div class="highlight-card">
+                    <h3><i data-lucide="landmark"></i> Banca</h3>
+                    <p>Experiencia en sistemas críticos de producción.</p>
+                </div>
+
+                <div class="highlight-card">
+                    <h3><i data-lucide="code-2"></i> Desarrollo</h3>
+                    <p>COBOL, SQL, Java, C# y Angular.</p>
+                </div>
+
+                <div class="highlight-card">
+                    <h3><i data-lucide="bot"></i> Automatización</h3>
+                    <p>Testing automatizado con Selenium y Python.</p>
+                </div>
+
+                <div class="highlight-card">
+                    <h3><i data-lucide="book-open"></i> Aprendizaje</h3>
+                    <p>Formación continua en IA y nuevas tecnologías.</p>
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <section id="actualmente" class="hidden">
+
+        <h2>Mi trabajo actual</h2>
+
+        <div class="current-job-card">
+
+            <h3><i data-lucide="building-2"></i> Proyecto Cajamar - Viewnext</h3>
+
+            <p>
+                Actualmente trabajo dentro del área de mantenimiento de medios de
+                pago, participando en la resolución de incidencias, soporte a
+                producción y evolución de sistemas bancarios.
+            </p>
+
+            <div class="responsibilities">
+
+                <div class="responsibility">
+                    ✔ Resolución de incidencias críticas
+                </div>
+
+                <div class="responsibility">
+                    ✔ Desarrollo y mantenimiento COBOL
+                </div>
+
+                <div class="responsibility">
+                    ✔ Consultas y modificaciones SQL
+                </div>
+
+                <div class="responsibility">
+                    ✔ Análisis funcional
+                </div>
+
+                <div class="responsibility">
+                    ✔ Revisión de descuadres contables
+                </div>
+
+                <div class="responsibility">
+                    ✔ Soporte a sistemas críticos
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <section id="experiencia" class="hidden">
+
+        <h2>Experiencia Profesional</h2>
+
+        <div class="timeline">
+
+            <div class="timeline-item">
+
+                <h3>Técnico en Mantenimiento Informático · Viewnext</h3>
+
+                <span>Septiembre 2024 - Actualidad</span>
+
+                <p>
+                    Mantenimiento y soporte evolutivo en el proyecto Cajamar dentro del área de medios de pago.
+                </p>
+
+                <ul>
+
+                    <li>Análisis y resolución de incidencias críticas en producción.</li>
+
+                    <li>Desarrollo y mantenimiento correctivo/evolutivo en COBOL.</li>
+
+                    <li>Consultas y modificaciones avanzadas en bases de datos SQL.</li>
+
+                    <li>Análisis y triaje de incidencias evaluando su impacto operativo.</li>
+
+                    <li>Revisión y resolución de descuadres contables en sistemas financieros.</li>
+
+                </ul>
+
+            </div>
+
+            <div class="timeline-item">
+
+                <h3>Tester de Aplicaciones con IA Generativa (Prácticas) · Viewnext</h3>
+
+                <span>Abril 2024 - Junio 2024</span>
+
+                <p>
+                    Pruebas de aplicaciones web y automatización de procesos utilizando IA.
+                </p>
+
+                <ul>
+
+                    <li>Creación y ejecución de pruebas funcionales web con Selenium IDE.</li>
+
+                    <li>Automatización y ejecución de scripts de prueba con Selenium WebDriver en Python.</li>
+
+                    <li>Manejo y aplicación de herramientas de IA Generativa para la optimización de pruebas.</li>
+
+                </ul>
+
+            </div>
+
+            <div class="timeline-item">
+
+                <h3>Programador Web de Gestión de Ausencias (Prácticas) · Almerimatik</h3>
+
+                <span>Marzo 2023 - Junio 2023</span>
+
+                <p>
+                    Desarrollo web a medida para la administración interna de recursos humanos.
+                </p>
+
+                <ul>
+
+                    <li>Desarrollo de aplicación web para control de vacaciones, bajas y festivos de empleados.</li>
+
+                    <li>Implementación de la lógica del servidor y backend usando C# y ASP.NET.</li>
+
+                    <li>Diseño de modelos de bases de datos y consultas sobre SQL Server.</li>
+
+                </ul>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <section id="proyectos" class="hidden">
+
+        <h2>Proyectos Destacados</h2>
+
+        <div class="project-grid">
+
+            <div class="project-card">
+
+                <h3>Gestión de Ausencias</h3>
+
+                <p>
+                    Aplicación desarrollada durante mis prácticas para la gestión
+                    de vacaciones, bajas y festividades empresariales.
+                </p>
+
+                <div class="project-tags">
+
+                    <span>C#</span>
+                    <span>ASP.NET</span>
+                    <span>SQL Server</span>
+
+                </div>
+
+            </div>
+
+            <div class="project-card">
+
+                <h3>Testing Automatizado</h3>
+
+                <p>
+                    Automatización de pruebas funcionales mediante Selenium IDE y
+                    Selenium WebDriver utilizando Python.
+                </p>
+
+                <div class="project-tags">
+
+                    <span>Python</span>
+                    <span>Selenium</span>
+
+                </div>
+
+            </div>
+
+            <div class="project-card">
+
+                <h3>Portfolio Personal</h3>
+
+                <p>
+                    Desarrollo de una web personal responsive utilizando HTML, CSS
+                    y JavaScript con animaciones modernas.
+                </p>
+
+                <div class="project-tags">
+
+                    <span>HTML</span>
+                    <span>CSS</span>
+                    <span>JavaScript</span>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <section id="skills" class="hidden">
+
+        <h2>Tecnologías</h2>
+
+        <div class="tech-group">
+
+            <h3>Backend</h3>
+
+            <div class="tech-badges">
+                <span>COBOL</span>
+                <span>Java</span>
+                <span>C#</span>
+                <span>Python</span>
+                <span>PHP</span>
+                <span>Kotlin</span>
+            </div>
+
+        </div>
+
+        <div class="tech-group">
+
+            <h3>Frontend</h3>
+
+            <div class="tech-badges">
+                <span>Angular</span>
+                <span>JavaScript</span>
+                <span>HTML</span>
+                <span>CSS</span>
+                <span>SASS</span>
+                <span>Bootstrap</span>
+                <span>React</span>
+                <span>jQuery</span>
+            </div>
+
+        </div>
+
+        <div class="tech-group">
+
+            <h3>Bases de Datos</h3>
+
+            <div class="tech-badges">
+                <span>SQL</span>
+                <span>MongoDB</span>
+            </div>
+
+        </div>
+
+        <div class="tech-group">
+
+            <h3>Testing</h3>
+
+            <div class="tech-badges">
+                <span>Selenium IDE</span>
+                <span>Selenium WebDriver</span>
+            </div>
+
+        </div>
+
+        <div class="tech-group">
+
+            <h3>Herramientas & Conceptos</h3>
+
+            <div class="tech-badges">
+                <span>IA Generativa</span>
+                <span>Git & GitHub</span>
+                <span>Markdown</span>
+                <span>Power BI</span>
+            </div>
+
+        </div>
+
+    </section>
+
+    <section id="formacion" class="hidden">
+
+        <h2>Formación</h2>
+
+        <div class="education-grid">
+
+            <div class="education-card">
+
+                <h3>DAM</h3>
+
+                <p><strong>Desarrollo de Aplicaciones Multiplataforma</strong></p>
+                <p>IES Al-Ándalus (Almería)</p>
+                <span>2023 - 2024</span>
+
+            </div>
+
+            <div class="education-card">
+
+                <h3>DAW</h3>
+
+                <p><strong>Desarrollo de Aplicaciones Web</strong></p>
+                <p>Medac (Almería)</p>
+                <span>2021 - 2023</span>
+
+            </div>
+
+            <div class="education-card">
+
+                <h3>Bachillerato</h3>
+
+                <p><strong>IES El Palmeral (Vera)</strong></p>
+                <span>2019 - 2021</span>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <section id="logros" class="hidden">
+
+        <h2>Logros y Fortalezas</h2>
+
+        <div class="strengths">
+
+            <div class="card">
+                <h3><i data-lucide="landmark"></i> Experiencia bancaria</h3>
+                <p>
+                    Trabajo diario sobre sistemas críticos del sector financiero.
+                </p>
+            </div>
+
+            <div class="card">
+                <h3><i data-lucide="code-2"></i> Desarrollo y mantenimiento</h3>
+                <p>
+                    Experiencia tanto en desarrollo como en soporte y evolución
+                    de aplicaciones empresariales.
+                </p>
+            </div>
+
+            <div class="card">
+                <h3><i data-lucide="bot"></i> Automatización</h3>
+                <p>
+                    Automatización de pruebas mediante Selenium IDE y Selenium
+                    WebDriver con Python.
+                </p>
+            </div>
+
+            <div class="card">
+                <h3><i data-lucide="book-open"></i> Aprendizaje continuo</h3>
+                <p>
+                    Formación constante en nuevas tecnologías, IA generativa,
+                    Angular y herramientas empresariales.
+                </p>
+            </div>
+
+        </div>
+
+    </section>
+
+    <section id="certificaciones" class="hidden">
+
+        <h2>Certificaciones</h2>
+
+        <div class="certifications-grid">
+
+            <div class="card">
+                <h3>Angular: De cero a experto</h3>
+                <p>Edición 2025</p>
+            </div>
+
+            <div class="card">
+                <h3>COBOL Curso Completo</h3>
+                <p>Empieza a programar ¡Ya!</p>
+            </div>
+
+            <div class="card">
+                <h3>Java 18: Principios SOLID</h3>
+                <p>Clean Code e Inyección de Dependencias</p>
+            </div>
+
+            <div class="card">
+                <h3>Herramientas de testing para un desarrollador Java</h3>
+                <p>JUnit, Mockito y TDD</p>
+            </div>
+
+            <div class="card">
+                <h3>Curso de JavaScript para principiantes</h3>
+                <p>Fundamentos básicos de programación</p>
+            </div>
+
+            <div class="card">
+                <h3>Curso de JavaScript intermedio</h3>
+                <p>Asincronía, DOM y APIs</p>
+            </div>
+
+            <div class="card">
+                <h3>Gestión de documentación técnica</h3>
+                <p>GitHub y Markdown</p>
+            </div>
+
+        </div>
+
+    </section>
+
+    <section id="objetivos" class="hidden">
+
+        <h2>Objetivos Profesionales</h2>
+
+        <div class="objectives-grid">
+
+            <div class="card">
+                <div class="objective-icon"><i data-lucide="code-2"></i></div>
+                <h3>Evolución Full Stack</h3>
+                <p>
+                    Consolidar mi transición definitiva hacia el desarrollo Full Stack, combinando tecnologías sólidas de backend (Java, C#) con las herramientas más modernas de frontend (Angular, React) para crear y gestionar aplicaciones web completas.
+                </p>
+            </div>
+
+            <div class="card">
+                <div class="objective-icon"><i data-lucide="rocket"></i></div>
+                <h3>Nuevos Desarrollos</h3>
+                <p>
+                    Orientar mi carrera profesional hacia la creación de nuevo software y el diseño de funcionalidades desde cero, superando la etapa de soporte y mantenimiento. Mi meta es participar en proyectos donde se conciban y programen nuevas soluciones innovadoras.
+                </p>
+            </div>
+
+            <div class="card">
+                <div class="objective-icon"><i data-lucide="cloud"></i></div>
+                <h3>Arquitectura y Cloud</h3>
+                <p>
+                    Evolucionar hacia el diseño de arquitecturas de software modernas basadas en microservicios, diseño de APIs RESTful y despliegues en entornos en la nube, asegurando sistemas de software modulares, eficientes y de alto rendimiento.
+                </p>
+            </div>
+
+        </div>
+
+    </section>
+
+    <section id="contacto" class="hidden">
+
+        <h2>Contacto</h2>
+
+        <div class="contact-container">
+
+            <div class="contact-info">
+
+                <a href="mailto:tonicaparrosruiz@gmail.com" class="contact-link-card">
+                    <div class="contact-card">
+                        <div class="contact-icon"><i data-lucide="mail"></i></div>
+                        <h3>Email</h3>
+                        <p>tonicaparrosruiz@gmail.com</p>
+                    </div>
+                </a>
+
+                <a href="tel:664399858" class="contact-link-card">
+                    <div class="contact-card">
+                        <div class="contact-icon"><i data-lucide="phone"></i></div>
+                        <h3>Teléfono</h3>
+                        <p>664 399 858</p>
+                    </div>
+                </a>
+
+                <a href="https://www.linkedin.com/in/antonio-caparr%C3%B3s-ruiz-05353a268/" target="_blank"
+                    class="contact-link-card">
+                    <div class="contact-card">
+                        <div class="contact-icon">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-linkedin"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect width="4" height="12" x="2" y="9"></rect><circle cx="4" cy="4" r="2"></circle></svg>
+                        </div>
+                        <h3>LinkedIn</h3>
+                        <p>Ver perfil</p>
+                    </div>
+                </a>
+
+                <a href="https://github.com/" target="_blank" class="contact-link-card">
+                    <div class="contact-card">
+                        <div class="contact-icon">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-github"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"></path><path d="M9 18c-4.51 2-5-2-7-2"></path></svg>
+                        </div>
+                        <h3>GitHub</h3>
+                        <p>Ver repositorios</p>
+                    </div>
+                </a>
+
+            </div>
+
+            <form action="https://formspree.io/f/xzdqvjbr" method="POST" class="contact-form">
+
+                <div class="form-group">
+                    <label for="name">Nombre</label>
+                    <input type="text" id="name" name="name" placeholder="Tu nombre" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Email</label>
+                    <input type="email" id="email" name="email" placeholder="tu@email.com" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="subject">Asunto</label>
+                    <input type="text" id="subject" name="subject" placeholder="Asunto del mensaje" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="message">Mensaje</label>
+                    <textarea id="message" name="message" rows="5" placeholder="¿En qué puedo ayudarte?"
+                        required></textarea>
+                </div>
+
+                <button type="submit" class="btn btn-submit">
+                    Enviar mensaje <i data-lucide="send" class="btn-icon"></i>
+                </button>
+
+            </form>
+
+        </div>
+
+    </section>
+
+    <footer>
+
+        <p>© 2026 Antonio Caparrós</p>
+
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
+
+    <!-- Lucide Icons CDN -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        lucide.createIcons();
+    </script>
+
+    <script src="js/main.js"></script>
+
+</body>
+
+</html>

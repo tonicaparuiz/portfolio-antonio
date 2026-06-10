@@ -6,6 +6,7 @@
 
 html {
     scroll-behavior: smooth;
+    scroll-padding-top: 80px; /* Evita que las secciones se oculten detrás del menú fijo */
 }
 
 :root {
@@ -93,7 +94,7 @@ header {
 
     text-align: center;
 
-    padding: 0 20px;
+    padding: 80px 20px 40px 20px; /* Añadido padding superior para evitar solapamiento con el menú en pantallas de escritorio */
 
     position: relative;
     z-index: 1;
@@ -914,6 +915,16 @@ section h2 {
 }
 
 @media (max-width: 768px) {
+    html {
+        scroll-padding-top: 140px; /* Ajuste del scroll para el menú móvil que es más alto */
+    }
+
+    .hero {
+        padding-top: 140px; /* Deja espacio para el menú de navegación móvil */
+        padding-bottom: 40px;
+        align-items: flex-start; /* Alinea al inicio para evitar que la foto se solape en pantallas de baja altura */
+    }
+
     nav {
         flex-direction: column;
         gap: 15px;

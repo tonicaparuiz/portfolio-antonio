@@ -80,86 +80,6 @@ if (yearEl) yearEl.textContent = new Date().getFullYear();
 })();
 
 /* ==========================================================================
-   TARJETA PERFORADA (IBM 80 columnas, código Hollerith)
-   Filas de arriba a abajo: 12, 11, 0, 1 … 9  →  índices 0 … 11
-   ========================================================================== */
-
-(function () {
-    const svg = document.getElementById('punchcard');
-    if (!svg) return;
-
-    const TEXT = 'ANTONIO CAPARROS RUIZ - DESARROLLADOR COBOL/JAVA/ANGULAR - ALMERIA 2026';
-    const COLS = 80;
-    const NS = 'http://www.w3.org/2000/svg';
-    const X0 = 75, COL_W = 21.5, Y0 = 70, ROW_H = 60;
-
-    // Devuelve los índices de fila perforados para un carácter
-    function rowsFor(ch) {
-        const c = ch.charCodeAt(0);
-        if (ch >= '0' && ch <= '9') return [c - 48 + 2];
-        if (ch >= 'A' && ch <= 'I') return [0, c - 65 + 1 + 2];
-        if (ch >= 'J' && ch <= 'R') return [1, c - 74 + 1 + 2];
-        if (ch >= 'S' && ch <= 'Z') return [2, c - 83 + 2 + 2];
-        return { '-': [1], '/': [2, 3], '.': [0, 5, 10], ',': [2, 5, 10], '&': [0] }[ch] || [];
-    }
-
-    function el(name, attrs, text) {
-        const node = document.createElementNS(NS, name);
-        for (const k in attrs) node.setAttribute(k, attrs[k]);
-        if (text != null) node.textContent = text;
-        return node;
-    }
-
-    const text = TEXT.normalize('NFD').replace(/[̀-ͯ]/g, '').toUpperCase()
-        .padEnd(COLS).slice(0, COLS);
-
-    // Cartulina con la esquina cortada
-    svg.appendChild(el('path', { class: 'pc-card', d: 'M70 0H1870V825H0V70Z' }));
-
-    const digits = el('g', { class: 'pc-digits' });
-    const holes = el('g', { class: 'pc-holes' });
-    const printed = el('g', { class: 'pc-print' });
-
-    for (let col = 0; col < COLS; col++) {
-        const cx = X0 + col * COL_W + COL_W / 2;
-
-        // Dígitos impresos de fábrica (filas 0-9) y número de columna
-        for (let row = 2; row < 12; row++) {
-            digits.appendChild(el('text', { x: cx, y: Y0 + row * ROW_H + 36 }, String(row - 2)));
-        }
-        if (col % 5 === 0 || col === COLS - 1) {
-            digits.appendChild(el('text', { x: cx, y: 812, class: 'pc-colnum' }, String(col + 1)));
-        }
-
-        const ch = text[col];
-        const delay = (col * 22) + 'ms';
-        if (ch !== ' ') {
-            printed.appendChild(el('text', { x: cx, y: 46, style: `transition-delay:${delay}` }, ch));
-        }
-        rowsFor(ch).forEach(row => {
-            holes.appendChild(el('rect', {
-                x: cx - 6, y: Y0 + row * ROW_H + 13, width: 12, height: 34, rx: 1.5,
-                style: `transition-delay:${delay}`
-            }));
-        });
-    }
-
-    svg.append(digits, printed, holes);
-
-    const figure = svg.closest('.punchcard');
-    if (prefersReducedMotion || !('IntersectionObserver' in window)) {
-        figure.classList.add('punched');
-        return;
-    }
-    new IntersectionObserver((entries, obs) => {
-        if (entries[0].isIntersecting) {
-            figure.classList.add('punched');
-            obs.disconnect();
-        }
-    }, { threshold: 0.35 }).observe(figure);
-})();
-
-/* ==========================================================================
    ANIMACIONES AL HACER SCROLL Y CONTADORES
    ========================================================================== */
 
@@ -298,7 +218,7 @@ if (yearEl) yearEl.textContent = new Date().getFullYear();
 
     /* ---- Comandos ---- */
 
-    const PROMPT = '<span class="term-cyan">COMANDO</span><span class="term-dim"> ===&gt;</span>';
+    const PROMPT = '<span class="term-green">antonio</span><span class="term-dim">@</span><span class="term-blue">caparros-pc</span><span class="term-dim">:~$</span>';
 
     const LINKS = {
         linkedin: 'https://www.linkedin.com/in/antonio-caparros-ruiz-648124263/',
@@ -498,7 +418,7 @@ limpio, el testing y la automatización.`,
             appendBlock(raw, fn());
         } else {
             appendBlock(raw,
-                `<span class="term-error">IKJ56500I COMANDO ${escapeHtml(normalized.toUpperCase())} NO ENCONTRADO</span>\n` +
+                `<span class="term-error">bash: ${escapeHtml(normalized)}: comando no encontrado.</span>\n` +
                 '<span class="term-dim">Escribe <span class="term-highlight">help</span> para ver los comandos disponibles.</span>');
         }
     }

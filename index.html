@@ -17,7 +17,7 @@
         content="Antonio Caparrós, Antonio Caparrós Ruiz, desarrollador COBOL, mainframe, banca, desarrollador full stack, Java, C#, Angular, portfolio, Almería, España">
     <meta name="author" content="Antonio Caparrós">
     <meta name="robots" content="index, follow">
-    <meta name="theme-color" content="#1f211c">
+    <meta name="theme-color" content="#0a0d12">
 
     <!-- URL pública del portfolio: cámbiala aquí y en og:url / og:image / twitter:image si se publica en otro dominio -->
     <link rel="canonical" href="https://portfolio-antonio-caparros.vercel.app/">
@@ -39,14 +39,14 @@
         content="Desarrollador en el sector bancario (COBOL, DB2, JCL) con formación Full Stack en Java, C# y Angular.">
     <meta name="twitter:image" content="https://portfolio-antonio-caparros.vercel.app/img/foto.jpg">
 
-    <!-- Favicon: tarjeta perforada -->
+    <!-- Favicon: prompt de terminal en ámbar -->
     <link rel="icon"
-        href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><path d=%22M22 12H94V88H6V28Z%22 fill=%22%23efe1b8%22/><g fill=%22%231f211c%22><rect x=%2224%22 y=%2232%22 width=%229%22 height=%2216%22/><rect x=%2240%22 y=%2256%22 width=%229%22 height=%2216%22/><rect x=%2256%22 y=%2232%22 width=%229%22 height=%2216%22/><rect x=%2272%22 y=%2264%22 width=%229%22 height=%2216%22/></g></svg>">
+        href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 rx=%2222%22 fill=%22%230a0d12%22/><text x=%2214%22 y=%2268%22 font-family=%22monospace%22 font-weight=%22700%22 font-size=%2252%22 fill=%22%23ffb547%22>&gt;_</text></svg>">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link
-        href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,500..900&family=IBM+Plex+Mono:ital,wght@0,400;0,500;0,600;0,700;1,400&family=IBM+Plex+Sans:wght@400;500;600&family=VT323&display=swap"
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@500;600;700&display=swap"
         rel="stylesheet">
 
     <!-- Devicon (versión fijada para que una actualización no rompa los iconos) -->
@@ -64,8 +64,8 @@
 
         <nav>
 
-            <a href="#inicio" class="nav-logo"><span class="prompt">//</span>ANTONIO<span class="nav-job"> JOB
-                    (PORTFOLIO)</span><span class="cursor" aria-hidden="true">█</span></a>
+            <a href="#inicio" class="nav-logo"><span class="prompt">~/</span>antonio-caparros<span
+                    class="cursor" aria-hidden="true">_</span></a>
 
             <button class="nav-toggle" id="nav-toggle" aria-label="Abrir menú" aria-expanded="false"
                 aria-controls="nav-menu">
@@ -93,17 +93,13 @@
              ================================================================ -->
         <section class="hero" id="inicio">
 
-            <p class="report-line hero-report" aria-hidden="true">
-                <span>PROGRAMA: PORTFOLIO</span><span>LISTADO 00 · PORTADA</span><span>PÁG. 000</span>
-            </p>
-
             <div class="hero-text">
 
                 <div class="hero-id">
-                    <img src="img/foto.jpg" alt="Foto de Antonio Caparrós" class="profile-img" width="88"
-                        height="88">
+                    <img src="img/foto.jpg" alt="Foto de Antonio Caparrós" class="profile-img" width="72"
+                        height="72">
                     <div>
-                        <p class="hero-hello">Hola, soy</p>
+                        <p class="hero-hello">&gt; hola, soy</p>
                         <p class="hero-status"><span class="availability-dot"></span> Abierto a nuevas oportunidades</p>
                     </div>
                 </div>
@@ -149,21 +145,27 @@
                 <div class="terminal-container" role="region" aria-label="Consola interactiva">
 
                     <div class="terminal-header">
-                        <div class="terminal-title">ISPF · SESIÓN A</div>
-                        <div class="terminal-header-right">TERMINAL 3270 · LU ANTONIO1</div>
+                        <div class="terminal-dots" aria-hidden="true">
+                            <span class="dot dot-red"></span>
+                            <span class="dot dot-yellow"></span>
+                            <span class="dot dot-green"></span>
+                        </div>
+                        <div class="terminal-title">antonio@caparros-pc: ~</div>
+                        <div class="terminal-header-right">bash</div>
                     </div>
 
                     <div class="terminal-body" id="terminal-body">
                         <div class="terminal-output" id="terminal-output" aria-live="polite">
                             <div class="terminal-welcome">
-                                <span class="term-dim">IKJ56455I ANTONIO LOGON EN CURSO</span><br>
+                                <span class="term-dim">Último acceso: hoy en ttys001</span><br>
                                 Escribe <span class="term-highlight">help</span> para ver los comandos.<br>
                                 <span class="term-dim">↑ ↓ historial · Tab autocompletar</span>
                             </div>
                         </div>
                         <div class="terminal-input-line">
                             <label for="terminal-input" class="terminal-prompt"><span
-                                    class="term-cyan">COMANDO</span><span class="term-dim"> ===&gt;</span></label>
+                                    class="term-green">antonio</span><span class="term-dim">@</span><span
+                                    class="term-blue">caparros-pc</span><span class="term-dim">:~$</span></label>
                             <input type="text" id="terminal-input" class="terminal-input" autocomplete="off"
                                 autocapitalize="off" spellcheck="false" aria-label="Comando de terminal"
                                 placeholder="escribe un comando…">
@@ -182,20 +184,6 @@
             </div>
 
         </section>
-
-        <!-- ================================================================
-             TARJETA PERFORADA (se genera en js/main.js con código Hollerith real)
-             ================================================================ -->
-        <figure class="punchcard">
-            <div class="punchcard-scroll">
-                <svg id="punchcard" viewBox="0 0 1870 825" role="img"
-                    aria-label="Tarjeta perforada de 80 columnas con el texto ANTONIO CAPARROS RUIZ, desarrollador COBOL, Java y Angular, Almería"></svg>
-            </div>
-            <figcaption>
-                <span>Fig. 1</span> Mi nombre en una tarjeta perforada de 80 columnas, con código Hollerith real.
-                Así se cargaban los programas COBOL en 1959.
-            </figcaption>
-        </figure>
 
         <!-- ================================================================
              FRANJA DE DATOS
@@ -232,7 +220,7 @@
         <section id="sobre" class="hidden">
 
             <div class="section-head">
-                <p class="eyebrow report-line"><span>LISTADO 01</span><span>SOBRE MÍ</span><span>PÁG. 001</span></p>
+                <p class="eyebrow"><span>01</span> // sobre mí</p>
                 <h2>Del mainframe a la web moderna</h2>
             </div>
 
@@ -264,30 +252,21 @@
 
                 </div>
 
-                <div class="code-card" role="figure" aria-label="Perfil escrito como copybook COBOL">
+                <div class="code-card" aria-label="Perfil en formato JSON">
                     <div class="code-card-header">
-                        <span class="code-file"><i data-lucide="file-code"></i> PERFIL.CPY</span>
-                        <span class="code-sheet">HOJA DE CODIFICACIÓN COBOL</span>
+                        <span class="code-file"><i data-lucide="file-json"></i> perfil.json</span>
                     </div>
-<pre><code><span class="c-n">000100</span><span class="c-c">* PERFIL.CPY - COPY DEL DESARROLLADOR</span>
-<span class="c-n">000200</span> <span class="c-l">01</span>  <span class="c-k">PERFIL-DESARROLLADOR</span>.
-<span class="c-n">000300</span>     <span class="c-l">05</span>  NOMBRE       <span class="c-k">PIC</span> X(21) <span class="c-k">VALUE</span>
-<span class="c-n">000400</span>         <span class="c-s">'ANTONIO CAPARROS RUIZ'</span>.
-<span class="c-n">000500</span>     <span class="c-l">05</span>  ROL          <span class="c-k">PIC</span> X(25) <span class="c-k">VALUE</span>
-<span class="c-n">000600</span>         <span class="c-s">'DESARROLLADOR DE SOFTWARE'</span>.
-<span class="c-n">000700</span>     <span class="c-l">05</span>  SECTOR       <span class="c-k">PIC</span> X(22) <span class="c-k">VALUE</span>
-<span class="c-n">000800</span>         <span class="c-s">'BANCA - MEDIOS DE PAGO'</span>.
-<span class="c-n">000900</span>     <span class="c-l">05</span>  MAINFRAME    <span class="c-k">PIC</span> X(13) <span class="c-k">VALUE</span>
-<span class="c-n">001000</span>         <span class="c-s">'COBOL DB2 JCL'</span>.
-<span class="c-n">001100</span>     <span class="c-l">05</span>  FULL-STACK   <span class="c-k">PIC</span> X(15) <span class="c-k">VALUE</span>
-<span class="c-n">001200</span>         <span class="c-s">'JAVA C# ANGULAR'</span>.
-<span class="c-n">001300</span>     <span class="c-l">05</span>  TESTING      <span class="c-k">PIC</span> X(15) <span class="c-k">VALUE</span>
-<span class="c-n">001400</span>         <span class="c-s">'SELENIUM PYTHON'</span>.
-<span class="c-n">001500</span>     <span class="c-l">05</span>  FORMACION    <span class="c-k">PIC</span> X(07) <span class="c-k">VALUE</span> <span class="c-s">'DAW DAM'</span>.
-<span class="c-n">001600</span>     <span class="c-l">05</span>  UBICACION    <span class="c-k">PIC</span> X(14) <span class="c-k">VALUE</span>
-<span class="c-n">001700</span>         <span class="c-s">'ALMERIA ESPANA'</span>.
-<span class="c-n">001800</span>     <span class="c-l">05</span>  DISPONIBLE   <span class="c-k">PIC</span> X(01) <span class="c-k">VALUE</span> <span class="c-s">'S'</span>.
-<span class="c-n">001900</span>         <span class="c-l">88</span>  ABIERTO-A-OFERTAS  <span class="c-k">VALUE</span> <span class="c-s">'S'</span>.</code></pre>
+<pre><code><span class="c-p">{</span>
+  <span class="c-k">"nombre"</span>: <span class="c-s">"Antonio Caparrós Ruiz"</span>,
+  <span class="c-k">"rol"</span>: <span class="c-s">"Desarrollador de Software"</span>,
+  <span class="c-k">"sector"</span>: <span class="c-s">"Banca · Medios de pago"</span>,
+  <span class="c-k">"mainframe"</span>: [<span class="c-s">"COBOL"</span>, <span class="c-s">"DB2"</span>, <span class="c-s">"JCL"</span>],
+  <span class="c-k">"fullStack"</span>: [<span class="c-s">"Java"</span>, <span class="c-s">"C#"</span>, <span class="c-s">"Angular"</span>],
+  <span class="c-k">"testing"</span>: [<span class="c-s">"Selenium"</span>, <span class="c-s">"Python"</span>],
+  <span class="c-k">"formacion"</span>: [<span class="c-s">"DAW"</span>, <span class="c-s">"DAM"</span>],
+  <span class="c-k">"ubicacion"</span>: <span class="c-s">"Almería, España"</span>,
+  <span class="c-k">"disponible"</span>: <span class="c-b">true</span>
+<span class="c-p">}</span></code></pre>
                 </div>
 
             </div>
@@ -300,7 +279,7 @@
         <section id="experiencia" class="hidden">
 
             <div class="section-head">
-                <p class="eyebrow report-line"><span>LISTADO 02</span><span>EXPERIENCIA</span><span>PÁG. 002</span></p>
+                <p class="eyebrow"><span>02</span> // experiencia</p>
                 <h2>Dónde he trabajado</h2>
             </div>
 
@@ -314,8 +293,6 @@
                     </div>
 
                     <div class="timeline-body">
-
-                        <span class="stamp" aria-hidden="true">En curso</span>
 
                         <h3>Técnico en Mantenimiento Informático</h3>
                         <p class="timeline-company">Viewnext (Grupo IBM) <span>· Cliente: Cajamar — Área de Medios de
@@ -450,7 +427,7 @@
         <section id="proyectos" class="hidden">
 
             <div class="section-head">
-                <p class="eyebrow report-line"><span>LISTADO 03</span><span>PROYECTOS</span><span>PÁG. 003</span></p>
+                <p class="eyebrow"><span>03</span> // proyectos</p>
                 <h2>Lo que he construido</h2>
             </div>
 
@@ -458,7 +435,7 @@
 
                 <div class="project-featured-text">
 
-                    <p class="project-kicker">REG. 0001 · Proyecto destacado · TFG DAM 2024</p>
+                    <p class="project-kicker">Proyecto destacado · TFG DAM 2024</p>
 
                     <h3>GameProgressTracker</h3>
 
@@ -562,9 +539,8 @@
                     <h3>Este portfolio</h3>
 
                     <p>
-                        Web sin frameworks con estética de listado de mainframe: papel continuo, una tarjeta
-                        perforada generada con código Hollerith y una consola 3270 que responde a comandos como
-                        <code>whoami</code> o <code>skills</code>.
+                        Web responsive sin frameworks, con una consola interactiva en la portada que responde a
+                        comandos como <code>whoami</code> o <code>skills</code>.
                     </p>
 
                     <div class="tags">
@@ -594,7 +570,7 @@
         <section id="skills" class="hidden">
 
             <div class="section-head">
-                <p class="eyebrow report-line"><span>LISTADO 04</span><span>TECNOLOGÍAS</span><span>PÁG. 004</span></p>
+                <p class="eyebrow"><span>04</span> // tecnologías</p>
                 <h2>Con qué trabajo</h2>
             </div>
 
@@ -666,7 +642,7 @@
         <section id="formacion" class="hidden">
 
             <div class="section-head">
-                <p class="eyebrow report-line"><span>LISTADO 05</span><span>FORMACIÓN</span><span>PÁG. 005</span></p>
+                <p class="eyebrow"><span>05</span> // formación</p>
                 <h2>Formación y certificaciones</h2>
             </div>
 
@@ -704,8 +680,6 @@
 
                 <div class="cert-box" id="certificaciones">
 
-                    <p class="receipt-head" aria-hidden="true">*** COMPROBANTE ***<br>CURSOS COMPLETADOS</p>
-
                     <h3 class="cert-title"><i data-lucide="badge-check"></i> Certificaciones</h3>
 
                     <ul class="cert-list">
@@ -720,10 +694,6 @@
                         <li><strong>Curso de JavaScript intermedio</strong><span>Asincronía, DOM y APIs</span></li>
                         <li><strong>Gestión de documentación técnica</strong><span>GitHub y Markdown</span></li>
                     </ul>
-
-                    <p class="receipt-total"><span>TOTAL</span><span class="counter"
-                            data-count=".cert-list li">0</span></p>
-                    <p class="receipt-foot" aria-hidden="true">GRACIAS POR SU VISITA</p>
 
                 </div>
 
@@ -740,7 +710,7 @@
 
                 <div class="contact-intro">
 
-                    <p class="eyebrow report-line"><span>LISTADO 06</span><span>CONTACTO</span><span>PÁG. 006</span></p>
+                    <p class="eyebrow"><span>06</span> // contacto</p>
                     <h2>¿Hablamos?</h2>
 
                     <p>
@@ -770,8 +740,6 @@
                 </div>
 
                 <form action="https://formspree.io/f/xzdqvjbr" method="POST" class="contact-form" id="contact-form">
-
-                    <p class="form-head" aria-hidden="true"><span>Solicitud de contacto</span><span>Modelo 06</span></p>
 
                     <div class="form-row">
                         <div class="form-group">
@@ -813,8 +781,8 @@
     </main>
 
     <footer>
-        <p class="footer-end">*** FIN DEL LISTADO *** <span>JOB ANTONIO TERMINADO · RC=0000</span></p>
-        <p>© <span id="year">2026</span> Antonio Caparrós · Hecho a mano con HTML, CSS y JavaScript</p>
+        <p><span class="prompt">~/</span>antonio-caparros · © <span id="year">2026</span></p>
+        <p class="footer-made">Hecho a mano con HTML, CSS y JavaScript</p>
     </footer>
 
     <script src="https://unpkg.com/lucide@1.90.0" defer></script>

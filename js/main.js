@@ -1,527 +1,434 @@
-const texts = [
-    "Banking Systems",
-    "COBOL Developer",
-    "Automation Tester",
-    "Angular Developer"
-];
+/* ==========================================================================
+   CONFIGURACIÓN GENERAL
+   ========================================================================== */
 
-let textIndex = 0;
-let charIndex = 0;
+const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const isMobile = window.matchMedia('(max-width: 768px)').matches;
 
-function typeEffect() {
-
-    const typing = document.getElementById("typing");
-
-    typing.textContent =
-        texts[textIndex].slice(0, charIndex);
-
-    charIndex++;
-
-    if (charIndex > texts[textIndex].length) {
-
-        setTimeout(() => {
-
-            charIndex = 0;
-            textIndex =
-                (textIndex + 1) % texts.length;
-
-        }, 1500);
-
-    }
-
-    setTimeout(typeEffect, 100);
+if (window.lucide) {
+    lucide.createIcons();
 }
 
-typeEffect();
-
-const observer =
-    new IntersectionObserver(entries => {
-
-        entries.forEach(entry => {
-
-            if (entry.isIntersecting) {
-
-                entry.target.classList.add("show");
-
-            }
-
-        });
-
-    });
-
-document.querySelectorAll(".hidden")
-    .forEach(el => observer.observe(el));
-
-const counters =
-    document.querySelectorAll(".counter");
-
-counters.forEach(counter => {
-
-    const update = () => {
-
-        const target =
-            +counter.dataset.target;
-
-        const current =
-            +counter.innerText;
-
-        const increment =
-            target / 50;
-
-        if (current < target) {
-
-            counter.innerText =
-                Math.ceil(current + increment);
-
-            setTimeout(update, 30);
-
-        } else {
-
-            counter.innerText = target;
-
-        }
-
-    };
-
-    update();
-
-});
-
-particlesJS("particles-js", {
-    particles: {
-        number: {
-            value: 80,
-            density: {
-                enable: true,
-                value_area: 800
-            }
-        },
-        color: {
-            value: "#ffffff"
-        },
-        shape: {
-            type: "circle"
-        },
-        opacity: {
-            value: 0.25,
-            random: false,
-            anim: {
-                enable: false
-            }
-        },
-        size: {
-            value: 3,
-            random: true,
-            anim: {
-                enable: false
-            }
-        },
-        line_linked: {
-            enable: true,
-            distance: 150,
-            color: "#ffffff",
-            opacity: 0.2,
-            width: 1
-        },
-        move: {
-            enable: true,
-            speed: 1.5,
-            direction: "none",
-            random: false,
-            straight: false,
-            out_mode: "out",
-            bounce: false,
-            attract: {
-                enable: false,
-                rotateX: 600,
-                rotateY: 1200
-            }
-        }
-    },
-    interactivity: {
-        detect_on: "window",
-        events: {
-            onhover: {
-                enable: true,
-                mode: "repulse"
-            },
-            onclick: {
-                enable: true,
-                mode: "push"
-            },
-            resize: true
-        },
-        modes: {
-            repulse: {
-                distance: 60,
-                duration: 0.4
-            },
-            push: {
-                particles_nb: 8
-            }
-        }
-    },
-    retina_detect: true
-});
+const yearEl = document.getElementById('year');
+if (yearEl) yearEl.textContent = new Date().getFullYear();
 
 /* ==========================================================================
-   TERMINAL INTERACTIVA
+   MENÚ MÓVIL
    ========================================================================== */
 
 (function () {
-    const input  = document.getElementById('terminal-input');
+    const toggle = document.getElementById('nav-toggle');
+    const menu = document.getElementById('nav-menu');
+    if (!toggle || !menu) return;
+
+    function setOpen(open) {
+        menu.classList.toggle('open', open);
+        toggle.setAttribute('aria-expanded', String(open));
+        toggle.setAttribute('aria-label', open ? 'Cerrar menú' : 'Abrir menú');
+    }
+
+    toggle.addEventListener('click', () => setOpen(!menu.classList.contains('open')));
+    menu.querySelectorAll('a').forEach(link => link.addEventListener('click', () => setOpen(false)));
+    document.addEventListener('keydown', e => {
+        if (e.key === 'Escape') setOpen(false);
+    });
+})();
+
+/* ==========================================================================
+   EFECTO DE ESCRITURA (HERO)
+   ========================================================================== */
+
+(function () {
+    const typing = document.getElementById('typing');
+    if (!typing) return;
+
+    const texts = [
+        'COBOL y Mainframe',
+        'Sistemas bancarios críticos',
+        'Full Stack Java y Angular',
+        'Testing automatizado'
+    ];
+
+    if (prefersReducedMotion) {
+        typing.textContent = texts[0];
+        return;
+    }
+
+    let textIndex = 0;
+    let charIndex = 0;
+    let deleting = false;
+
+    function tick() {
+        const current = texts[textIndex];
+        charIndex += deleting ? -1 : 1;
+        typing.textContent = current.slice(0, charIndex);
+
+        let delay = deleting ? 40 : 90;
+
+        if (!deleting && charIndex === current.length) {
+            deleting = true;
+            delay = 1800;
+        } else if (deleting && charIndex === 0) {
+            deleting = false;
+            textIndex = (textIndex + 1) % texts.length;
+            delay = 400;
+        }
+
+        setTimeout(tick, delay);
+    }
+
+    tick();
+})();
+
+/* ==========================================================================
+   ANIMACIONES AL HACER SCROLL Y CONTADORES
+   ========================================================================== */
+
+(function () {
+    const revealObserver = new IntersectionObserver((entries, obs) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('show');
+                obs.unobserve(entry.target);
+            }
+        });
+    }, { threshold: 0.1 });
+
+    document.querySelectorAll('.hidden').forEach(el => revealObserver.observe(el));
+
+    // Los contadores con data-count se calculan a partir del propio contenido de la página,
+    // así nunca se desfasan al añadir o quitar tecnologías o certificaciones.
+    const counters = document.querySelectorAll('.counter');
+
+    counters.forEach(counter => {
+        const selector = counter.dataset.count;
+        const target = selector
+            ? document.querySelectorAll(selector).length
+            : Number(counter.dataset.target) || 0;
+        counter.dataset.target = target;
+        if (prefersReducedMotion) {
+            counter.textContent = target + (counter.dataset.suffix || '');
+        }
+    });
+
+    if (prefersReducedMotion) return;
+
+    function animateCounter(counter) {
+        const target = Number(counter.dataset.target);
+        const suffix = counter.dataset.suffix || '';
+        const duration = 1200;
+        const start = performance.now();
+
+        function frame(now) {
+            const progress = Math.min((now - start) / duration, 1);
+            const eased = 1 - Math.pow(1 - progress, 3);
+            counter.textContent = Math.round(target * eased) + (progress === 1 ? suffix : '');
+            if (progress < 1) requestAnimationFrame(frame);
+        }
+
+        requestAnimationFrame(frame);
+    }
+
+    const counterObserver = new IntersectionObserver((entries, obs) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                animateCounter(entry.target);
+                obs.unobserve(entry.target);
+            }
+        });
+    }, { threshold: 0.5 });
+
+    counters.forEach(counter => counterObserver.observe(counter));
+})();
+
+/* ==========================================================================
+   FONDO DE PARTÍCULAS
+   ========================================================================== */
+
+if (window.particlesJS && !prefersReducedMotion) {
+    particlesJS('particles-js', {
+        particles: {
+            number: { value: isMobile ? 30 : 70, density: { enable: true, value_area: 800 } },
+            color: { value: '#ffffff' },
+            shape: { type: 'circle' },
+            opacity: { value: 0.25, random: false },
+            size: { value: 3, random: true },
+            line_linked: { enable: true, distance: 150, color: '#ffffff', opacity: 0.2, width: 1 },
+            move: { enable: true, speed: 1.2, direction: 'none', out_mode: 'out' }
+        },
+        interactivity: {
+            detect_on: 'window',
+            events: {
+                onhover: { enable: !isMobile, mode: 'repulse' },
+                onclick: { enable: false },
+                resize: true
+            },
+            modes: { repulse: { distance: 60, duration: 0.4 } }
+        },
+        retina_detect: true
+    });
+}
+
+/* ==========================================================================
+   FORMULARIO DE CONTACTO (envío sin salir de la página)
+   ========================================================================== */
+
+(function () {
+    const form = document.getElementById('contact-form');
+    const status = document.getElementById('form-status');
+    if (!form || !status) return;
+
+    form.addEventListener('submit', async e => {
+        e.preventDefault();
+
+        const button = form.querySelector('button[type="submit"]');
+        button.disabled = true;
+        status.className = 'form-status';
+        status.textContent = 'Enviando…';
+
+        try {
+            const res = await fetch(form.action, {
+                method: 'POST',
+                body: new FormData(form),
+                headers: { Accept: 'application/json' }
+            });
+
+            if (!res.ok) throw new Error('HTTP ' + res.status);
+
+            form.reset();
+            status.classList.add('ok');
+            status.textContent = '¡Gracias! Tu mensaje se ha enviado correctamente.';
+        } catch (err) {
+            status.classList.add('error');
+            status.textContent = 'No se pudo enviar el mensaje. Escríbeme directamente a tonicaparrosruiz@gmail.com.';
+        } finally {
+            button.disabled = false;
+        }
+    });
+})();
+
+/* ==========================================================================
+   CONSOLA INTERACTIVA
+   ========================================================================== */
+
+(function () {
+    const toggle = document.getElementById('chat-toggle');
+    const widget = document.getElementById('chat-widget');
+    const input = document.getElementById('terminal-input');
     const output = document.getElementById('terminal-output');
-    const body   = document.getElementById('terminal-body');
+    const body = document.getElementById('terminal-body');
 
-    if (!input || !output) return;
+    if (!toggle || !widget || !input || !output) return;
 
-    // Focus terminal on click anywhere in the body
-    body.addEventListener('click', () => input.focus());
+    /* ---- Abrir / cerrar ---- */
 
-    const PROMPT = `<span class="term-green">antonio</span><span class="term-dim">@</span><span class="term-blue">caparros-pc</span><span class="term-dim">:~$</span>`;
+    function setOpen(open) {
+        widget.classList.toggle('open', open);
+        toggle.classList.toggle('open', open);
+        widget.setAttribute('aria-hidden', String(!open));
+        toggle.setAttribute('aria-expanded', String(open));
+        toggle.setAttribute('aria-label', open ? 'Cerrar consola' : 'Abrir consola');
+        if (open) {
+            setTimeout(() => input.focus(), 100);
+        }
+    }
+
+    toggle.addEventListener('click', () => setOpen(!widget.classList.contains('open')));
+    document.addEventListener('keydown', e => {
+        if (e.key === 'Escape' && widget.classList.contains('open')) {
+            setOpen(false);
+            toggle.focus();
+        }
+    });
+    body.addEventListener('click', () => {
+        if (!window.getSelection().toString()) input.focus();
+    });
+
+    /* ---- Comandos ---- */
+
+    const PROMPT = '<span class="term-green">antonio</span><span class="term-dim">@</span><span class="term-blue">caparros-pc</span><span class="term-dim">:~$</span>';
+
+    const LINKS = {
+        linkedin: 'https://www.linkedin.com/in/antonio-caparros-ruiz-648124263/',
+        github: 'https://github.com/tonicaparuiz',
+        cv: 'assets/antonio_caparros_curriculum.pdf'
+    };
+
+    const HELP = [
+        ['whoami', 'Quién es Antonio'],
+        ['skills', 'Tecnologías y habilidades'],
+        ['experience', 'Experiencia laboral'],
+        ['projects', 'Proyectos'],
+        ['education', 'Formación y certificaciones'],
+        ['contact', 'Información de contacto'],
+        ['cv', 'Descargar el currículum'],
+        ['linkedin', 'Abrir el perfil de LinkedIn'],
+        ['github', 'Abrir el perfil de GitHub'],
+        ['ls', 'Explorar el directorio'],
+        ['date', 'Fecha y hora actual'],
+        ['clear', 'Limpiar la terminal']
+    ];
+
+    function openLink(url, label) {
+        window.open(url, '_blank', 'noopener');
+        return `Abriendo ${label}… <span class="term-dim">(si no se abre: <a href="${url}" target="_blank" rel="noopener noreferrer">${url}</a>)</span>`;
+    }
 
     const COMMANDS = {
 
-        help: () => `
-<span class="term-cyan">╔═ Comandos disponibles ═══════════════════════════════╗</span>
-<span class="term-cyan">║</span>  <span class="term-highlight">whoami</span>      — Información sobre Antonio              <span class="term-cyan">║</span>
-<span class="term-cyan">║</span>  <span class="term-highlight">skills</span>      — Tecnologías y habilidades              <span class="term-cyan">║</span>
-<span class="term-cyan">║</span>  <span class="term-highlight">experience</span>  — Experiencia laboral                   <span class="term-cyan">║</span>
-<span class="term-cyan">║</span>  <span class="term-highlight">projects</span>    — Proyectos destacados                  <span class="term-cyan">║</span>
-<span class="term-cyan">║</span>  <span class="term-highlight">education</span>   — Formación académica                   <span class="term-cyan">║</span>
-<span class="term-cyan">║</span>  <span class="term-highlight">contact</span>     — Información de contacto               <span class="term-cyan">║</span>
-<span class="term-cyan">║</span>  <span class="term-highlight">ls</span>          — Explorar el directorio                <span class="term-cyan">║</span>
-<span class="term-cyan">║</span>  <span class="term-highlight">date</span>        — Fecha y hora actual                   <span class="term-cyan">║</span>
-<span class="term-cyan">║</span>  <span class="term-highlight">clear</span>       — Limpiar la terminal                   <span class="term-cyan">║</span>
-<span class="term-cyan">╚══════════════════════════════════════════════════════╝</span>`,
+        help: () =>
+            '<span class="term-cyan">Comandos disponibles</span>\n' +
+            HELP.map(([cmd, desc]) =>
+                `  <span class="term-highlight">${cmd}</span>${' '.repeat(12 - cmd.length)}<span class="term-dim">—</span> ${desc}`
+            ).join('\n'),
 
-        whoami: () => `
-<span class="term-bold">  Antonio Caparrós Ruiz</span>
-  <span class="term-dim">──────────────────────────────────────</span>
-  <span class="term-yellow">Rol       </span>  Técnico en Sistemas & Desarrollador
-  <span class="term-yellow">Empresa   </span>  Viewnext (Grupo IBM)
-  <span class="term-yellow">Proyecto  </span>  Cajamar — Medios de Pago
-  <span class="term-yellow">Ubicación </span>  Almería, España 🇪🇸
-  <span class="term-yellow">Formación </span>  DAW + DAM
-  <span class="term-yellow">Idiomas   </span>  Español (nativo) · Inglés (básico)
-  <span class="term-dim">──────────────────────────────────────</span>
-  <span class="term-green">✔</span> Disponible para nuevas oportunidades`,
+        whoami: () => `<span class="term-bold">Antonio Caparrós Ruiz</span>
+<span class="term-dim">──────────────────────────────────────</span>
+<span class="term-yellow">Rol       </span>  Desarrollador de Software (COBOL · Java · Angular)
+<span class="term-yellow">Empresa   </span>  Viewnext (Grupo IBM)
+<span class="term-yellow">Proyecto  </span>  Cajamar — Medios de Pago
+<span class="term-yellow">Ubicación </span>  Almería, España
+<span class="term-yellow">Formación </span>  DAW + DAM
+<span class="term-dim">──────────────────────────────────────</span>
+<span class="term-green">✔</span> Abierto a nuevas oportunidades`,
 
-        skills: () => `
-<span class="term-magenta">▸ Backend</span>
-  COBOL  Java  C#  Python  PHP  Kotlin
+        skills: () => `<span class="term-magenta">▸ Backend y Mainframe</span>
+  COBOL  JCL  Java  C#  ASP.NET  Python  PHP  Kotlin
 
 <span class="term-blue">▸ Frontend</span>
   Angular  JavaScript  HTML5  CSS3  SASS  Bootstrap  React
 
-<span class="term-yellow">▸ Bases de Datos</span>
-  SQL  DB2  MongoDB
+<span class="term-yellow">▸ Bases de datos</span>
+  SQL  DB2  SQL Server  MongoDB
 
 <span class="term-cyan">▸ Testing</span>
-  Selenium IDE  Selenium WebDriver  Python
+  Selenium WebDriver  Selenium IDE
 
 <span class="term-green">▸ Herramientas</span>
-  Git & GitHub  IA Generativa  Power BI  Markdown  JCL`,
+  Git y GitHub  IA Generativa  Power BI  Markdown`,
 
-        experience: () => `
-<span class="term-green">● Actual</span> <span class="term-bold">Técnico en Mantenimiento Informático · Viewnext</span>
-  <span class="term-dim">Sep 2024 → Actualidad</span>
-  Mantenimiento y soporte evolutivo — Proyecto Cajamar
+        experience: () => `<span class="term-green">● Actual</span> <span class="term-bold">Técnico en Mantenimiento Informático · Viewnext</span>
+  <span class="term-dim">Sep 2024 → Actualidad · Cliente: Cajamar (Medios de Pago)</span>
   · Resolución de incidencias críticas en producción
   · Desarrollo COBOL correctivo y evolutivo
-  · Consultas avanzadas SQL / DB2
-  · Análisis funcional y triaje de incidencias
+  · Consultas avanzadas SQL / DB2 y JCL
 
 <span class="term-yellow">● 2024</span> <span class="term-bold">Tester con IA Generativa (Prácticas) · Viewnext</span>
   <span class="term-dim">Abr 2024 → Jun 2024</span>
-  · Pruebas funcionales web con Selenium IDE
   · Automatización con Selenium WebDriver + Python
-  · Aplicación de IA Generativa en optimización de tests
+  · IA generativa para casos de prueba
 
 <span class="term-dim">● 2023</span> <span class="term-bold">Programador Web (Prácticas) · Almerimatik</span>
   <span class="term-dim">Mar 2023 → Jun 2023</span>
-  · App de gestión de ausencias en C# + ASP.NET
-  · Diseño de modelos de datos en SQL Server`,
+  · App de gestión de ausencias en C# + ASP.NET MVC + SQL Server`,
 
-        projects: () => `
-<span class="term-cyan">📁 Proyectos Destacados</span>
+        projects: () => `<span class="term-cyan">Proyectos</span>
 <span class="term-dim">──────────────────────────────────────</span>
-
 <span class="term-bold">01</span> <span class="term-green">Gestión de Ausencias</span>
-   Stack: C# · ASP.NET · SQL Server
-   App interna para RR.HH: vacaciones, bajas y festivos.
+   C# · ASP.NET MVC · SQL Server
+   App de RR.HH.: vacaciones, bajas y festivos.
 
-<span class="term-bold">02</span> <span class="term-green">Testing Automatizado</span>
-   Stack: Python · Selenium IDE · Selenium WebDriver
-   Suite de pruebas funcionales web automatizadas.
+<span class="term-bold">02</span> <span class="term-green">Testing automatizado con IA</span>
+   Python · Selenium · IA Generativa
+   Suites de pruebas funcionales web automatizadas.
 
-<span class="term-bold">03</span> <span class="term-green">Portfolio Personal</span>
-   Stack: HTML · CSS · JavaScript · Particles.js
-   <span class="term-dim">← ¡Estás aquí ahora mismo! 👀</span>`,
+<span class="term-bold">03</span> <span class="term-green">Este portfolio</span>
+   HTML · CSS · JavaScript
+   <span class="term-dim">← ¡Estás aquí ahora mismo!</span>
 
-        education: () => `
-<span class="term-magenta">🎓 Formación Académica</span>
+Más en GitHub: escribe <span class="term-highlight">github</span>`,
+
+        education: () => `<span class="term-magenta">Formación</span>
 <span class="term-dim">──────────────────────────────────────</span>
-
-<span class="term-bold">DAM</span>  Desarrollo de Aplicaciones Multiplataforma
-     IES Al-Ándalus (Almería) · <span class="term-dim">2023–2024</span>
-
-<span class="term-bold">DAW</span>  Desarrollo de Aplicaciones Web
-     Medac (Almería) · <span class="term-dim">2021–2023</span>
-
+<span class="term-bold">DAM </span> Desarrollo de Aplicaciones Multiplataforma
+      IES Al-Ándalus (Almería) · <span class="term-dim">2023–2024</span>
+<span class="term-bold">DAW </span> Desarrollo de Aplicaciones Web
+      Medac (Almería) · <span class="term-dim">2021–2023</span>
 <span class="term-bold">BACH</span> Bachillerato
-     IES El Palmeral (Vera) · <span class="term-dim">2019–2021</span>
+      IES El Palmeral (Vera) · <span class="term-dim">2019–2021</span>
 
-<span class="term-cyan">📜 Certificaciones</span> (7 en total)
+<span class="term-cyan">Certificaciones</span>
   · Angular: De cero a experto (2025)
   · COBOL Curso Completo
-  · Java 18: Principios SOLID & Clean Code
-  · Herramientas de Testing Java (JUnit, Mockito, TDD)
-  · JavaScript Básico + Intermedio
-  · Gestión de documentación técnica (GitHub & Markdown)`,
+  · Java 18: Principios SOLID y Clean Code
+  · Testing Java (JUnit, Mockito, TDD)
+  · JavaScript básico e intermedio
+  · Documentación técnica (GitHub y Markdown)`,
 
-        contact: () => `
-<span class="term-green">📬 Contacto</span>
+        contact: () => `<span class="term-green">Contacto</span>
 <span class="term-dim">──────────────────────────────────────</span>
-  <span class="term-yellow">Email     </span>  tonicaparrosruiz@gmail.com
-  <span class="term-yellow">LinkedIn  </span>  linkedin.com/in/antonio-caparros-ruiz-648124263
-  <span class="term-yellow">GitHub    </span>  github.com/tonicaparuiz
-  <span class="term-yellow">Teléfono  </span>  664 399 858
+<span class="term-yellow">Email     </span>  <a href="mailto:tonicaparrosruiz@gmail.com">tonicaparrosruiz@gmail.com</a>
+<span class="term-yellow">LinkedIn  </span>  <a href="${LINKS.linkedin}" target="_blank" rel="noopener noreferrer">antonio-caparros-ruiz</a>
+<span class="term-yellow">GitHub    </span>  <a href="${LINKS.github}" target="_blank" rel="noopener noreferrer">github.com/tonicaparuiz</a>
 
-<span class="term-dim">Puedes contactarme también a través del formulario</span>
-<span class="term-dim">de la sección Contacto de este portfolio.</span>`,
+<span class="term-dim">También puedes usar el formulario de la sección Contacto.</span>`,
 
-        ls: () => `
-<span class="term-blue">drwxr-xr-x</span>  skills/
-<span class="term-blue">drwxr-xr-x</span>  projects/
-<span class="term-blue">drwxr-xr-x</span>  experience/
-<span class="term-blue">drwxr-xr-x</span>  education/
-<span class="term-green">-rw-r--r--</span>  antonio_caparros_cv.pdf
-<span class="term-green">-rw-r--r--</span>  about.txt
-<span class="term-green">-rw-r--r--</span>  contact.json
-<span class="term-dim">-rwxr-xr-x</span>  README.md
-<span class="term-dim">──────────────────────</span>
+        cv: () => `<a href="${LINKS.cv}" download="Antonio_Caparros_CV.pdf">Descargar Antonio_Caparros_CV.pdf</a>`,
+
+        linkedin: () => openLink(LINKS.linkedin, 'LinkedIn'),
+
+        github: () => openLink(LINKS.github, 'GitHub'),
+
+        ls: () => `<span class="term-blue">skills/</span>  <span class="term-blue">projects/</span>  <span class="term-blue">experience/</span>  <span class="term-blue">education/</span>
+<span class="term-green">about.txt</span>  <span class="term-green">contact.json</span>  <span class="term-green">cv.pdf</span>
 <span class="term-dim">Prueba: cat about.txt</span>`,
 
-        'cat about.txt': () => `
-<span class="term-dim">──── about.txt ────</span>
-Soy Antonio Caparrós, desarrollador apasionado
-por los sistemas críticos, el código limpio y
-la automatización de procesos.
+        'cat about.txt': () => `Soy Antonio Caparrós, desarrollador de software.
+Mantengo sistemas bancarios de medios de pago en
+producción para Cajamar y me interesa el código
+limpio, el testing y la automatización.`,
 
-Actualmente mantengo sistemas bancarios de
-medios de pago en producción para Cajamar.
-
-Siempre buscando aprender y evolucionar. 🚀
-<span class="term-dim">────────────────────</span>`,
-
-        'cat contact.json': () => `
-{
-  <span class="term-green">"name"</span>:     <span class="term-yellow">"Antonio Caparrós Ruiz"</span>,
-  <span class="term-green">"email"</span>:    <span class="term-yellow">"tonicaparrosruiz@gmail.com"</span>,
-  <span class="term-green">"phone"</span>:    <span class="term-yellow">"664 399 858"</span>,
+        'cat contact.json': () => `{
+  <span class="term-green">"name"</span>: <span class="term-yellow">"Antonio Caparrós Ruiz"</span>,
+  <span class="term-green">"email"</span>: <span class="term-yellow">"tonicaparrosruiz@gmail.com"</span>,
   <span class="term-green">"location"</span>: <span class="term-yellow">"Almería, España"</span>,
-  <span class="term-green">"available"</span>:<span class="term-green"> true</span>
+  <span class="term-green">"available"</span>: <span class="term-green">true</span>
 }`,
 
-        date: () => {
-            const now = new Date();
-            return `<span class="term-cyan">${now.toLocaleString('es-ES', {
-                weekday: 'long', year: 'numeric', month: 'long',
-                day: 'numeric', hour: '2-digit', minute: '2-digit'
-            })}</span>`;
-        },
+        'cat cv.pdf': () => 'Es un PDF binario 😉 Usa <span class="term-highlight">cv</span> para descargarlo.',
 
-        clear: () => null
+        date: () => '<span class="term-cyan">' + new Date().toLocaleString('es-ES', {
+            weekday: 'long', year: 'numeric', month: 'long',
+            day: 'numeric', hour: '2-digit', minute: '2-digit'
+        }) + '</span>',
+
+        'sudo hire antonio': () => '<span class="term-green">✔ Permiso concedido.</span> Escribe <span class="term-highlight">contact</span> para dar el siguiente paso.'
     };
+
+    const ALIASES = {
+        ayuda: 'help',
+        experiencia: 'experience',
+        proyectos: 'projects',
+        formacion: 'education',
+        'formación': 'education',
+        contacto: 'contact',
+        curriculum: 'cv',
+        'cat about': 'cat about.txt'
+    };
+
+    function escapeHtml(text) {
+        return text
+            .replace(/&/g, '&amp;')
+            .replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;')
+            .replace(/"/g, '&quot;');
+    }
 
     function appendBlock(cmd, responseHTML) {
         const block = document.createElement('div');
         block.className = 'terminal-line-block';
-        block.innerHTML = `
-            <div class="terminal-cmd-echo">${PROMPT} ${escapeHtml(cmd)}</div>
-            <div class="terminal-response">${responseHTML}</div>`;
+        block.innerHTML =
+            `<div class="terminal-cmd-echo">${PROMPT} ${escapeHtml(cmd)}</div>` +
+            `<div class="terminal-response">${responseHTML}</div>`;
         output.appendChild(block);
         output.scrollTop = output.scrollHeight;
-    }
-
-    function escapeHtml(text) {
-        return text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-    }
-
-    function markdownToHtml(md) {
-        return md
-            .replace(/&/g, '&amp;')
-            .replace(/</g, '&lt;')
-            .replace(/>/g, '&gt;')
-            .replace(/\*\*(.*?)\*\*/g, '<span class="term-highlight">$1</span>')
-            .replace(/\*(.*?)\*/g, '<span class="term-dim">$1</span>')
-            .replace(/`(.*?)`/g, '<span class="term-blue">$1</span>')
-            .replace(/\n/g, '<br>')
-            .replace(/^\s*[-*+]\s+(.*?)$/gm, '  <span class="term-cyan">•</span> $1');
-    }
-
-    function typeText(element, textHTML, delay = 8) {
-        element.innerHTML = '';
-        const tempDiv = document.createElement('div');
-        tempDiv.innerHTML = textHTML;
-        const childNodes = Array.from(tempDiv.childNodes);
-        
-        let nodeIndex = 0;
-        function printNextNode() {
-            if (nodeIndex < childNodes.length) {
-                const node = childNodes[nodeIndex];
-                if (node.nodeType === Node.TEXT_NODE) {
-                    let charIndex = 0;
-                    const textVal = node.nodeValue;
-                    const textNode = document.createTextNode('');
-                    element.appendChild(textNode);
-                    
-                    function printChar() {
-                        if (charIndex < textVal.length) {
-                            textNode.nodeValue += textVal[charIndex];
-                            charIndex++;
-                            output.scrollTop = output.scrollHeight;
-                            setTimeout(printChar, delay);
-                        } else {
-                            nodeIndex++;
-                            printNextNode();
-                        }
-                    }
-                    printChar();
-                } else {
-                    const clone = node.cloneNode(true);
-                    element.appendChild(clone);
-                    nodeIndex++;
-                    output.scrollTop = output.scrollHeight;
-                    setTimeout(printNextNode, delay * 2);
-                }
-            }
-        }
-        printNextNode();
-    }
-
-    function handleIaCommand(raw) {
-        const parts = raw.trim().split(/\s+/);
-        const subCommand = parts[1] ? parts[1].toLowerCase() : '';
-
-        if (subCommand === '--key' || subCommand === '-k') {
-            const key = parts.slice(2).join(' ').trim();
-            if (!key) {
-                appendBlock(raw, `<span class="term-error">Error: Debes proporcionar la clave de API.</span>\n<span class="term-dim">Uso: ia --key TU_API_KEY</span>`);
-                return;
-            }
-            localStorage.setItem('portfolio_gemini_key', key);
-            appendBlock(raw, `<span class="term-green">✔ API Key de Gemini guardada en localStorage con éxito.</span>\nYa puedes preguntarme cosas usando: <span class="term-highlight">ia &lt;pregunta&gt;</span>\n<span class="term-dim">(Esta clave nunca sale de tu navegador)</span>`);
-            return;
-        }
-
-        if (subCommand === '--clear' || subCommand === '-c') {
-            localStorage.removeItem('portfolio_gemini_key');
-            appendBlock(raw, `<span class="term-green">✔ API Key eliminada.</span> El comando 'ia' se ha desactivado.`);
-            return;
-        }
-
-        const apiKey = localStorage.getItem('portfolio_gemini_key');
-        if (!apiKey) {
-            appendBlock(raw, `<span class="term-error">Comando no disponible.</span>\nEste es un comando oculto (easter egg).\nPara activarlo, introduce tu Gemini API Key ejecutando:\n<span class="term-highlight">ia --key TU_API_KEY</span>\n<span class="term-dim">Consigue una gratis registrándote en Google AI Studio.</span>`);
-            return;
-        }
-
-        const question = parts.slice(1).join(' ').trim();
-        if (!question) {
-            appendBlock(raw, `Hola. Soy el asistente de IA. Pregúntame lo que quieras sobre Antonio.\n<span class="term-dim">Uso: ia &lt;pregunta&gt;</span>`);
-            return;
-        }
-
-        const block = document.createElement('div');
-        block.className = 'terminal-line-block';
-        const loadId = `ia-loading-${Date.now()}`;
-        block.innerHTML = `
-            <div class="terminal-cmd-echo">${PROMPT} ${escapeHtml(raw)}</div>
-            <div class="terminal-response" id="${loadId}"><span class="term-dim">🤖 Pensando...</span></div>`;
-        output.appendChild(block);
-        output.scrollTop = output.scrollHeight;
-
-        const responseContainer = document.getElementById(loadId);
-
-        const systemInstruction = `Eres el asistente virtual interactivo del portfolio de Antonio Caparrós Ruiz. Responde de forma concisa, profesional y directa, simulando una interfaz de terminal bash. Puedes usar código de formato ANSI/terminal si es útil, pero mantén las respuestas cortas (máximo 3-4 líneas si es posible) para que entren bien en la terminal.
-        Aquí tienes el CV e información de Antonio:
-        - Nombre: Antonio Caparrós Ruiz.
-        - Puesto actual: Técnico en Mantenimiento Informático y Desarrollador COBOL en Viewnext (Grupo IBM) dando soporte a Cajamar (Medios de Pago) desde Sep 2024.
-        - Experiencia previa: Tester en automatización con IA Generativa y Selenium en Viewnext (Abr-Jun 2024), Programador ASP.NET/C# en Almerimatik (Mar-Jun 2023).
-        - Tecnologías Backend: COBOL, Java, C#, Python, PHP, Kotlin.
-        - Tecnologías Frontend: Angular, JavaScript, HTML5, CSS3, SASS, Bootstrap, React, jQuery.
-        - Bases de Datos: SQL, DB2, MongoDB, SQL Server.
-        - Testing: Selenium IDE, Selenium WebDriver.
-        - Herramientas: Git, GitHub, IA Generativa, Power BI, JCL.
-        - Educación: Ciclo Superior DAM (IES Al-Ándalus) e Ciclo Superior DAW (Medac).
-        - Certificaciones: Angular (2025), COBOL, Java SOLID & Clean Code, JUnit/Mockito TDD.
-        - Contacto: tonicaparrosruiz@gmail.com, LinkedIn (linkedin.com/in/antonio-caparros-ruiz-648124263), GitHub (github.com/tonicaparuiz), Teléfono (664 399 858).
-        Responde siempre en español, a no ser que te pregunten en inglés. Mantén las respuestas útiles y enfocadas a vender el perfil profesional de Antonio.`;
-
-        let rateLimitUntil = 0;
-
-        fetch('https://api.groq.com/openai/v1/chat/completions', {
-            method: 'POST',
-            headers: {
-                'Content-Type': 'application/json',
-                'Authorization': `Bearer ${apiKey}`
-            },
-            body: JSON.stringify({
-                model: 'llama-3.1-8b-instant',
-                messages: [
-                    { role: 'system', content: systemInstruction },
-                    { role: 'user',   content: question }
-                ],
-                max_tokens: 300,
-                temperature: 0.7
-            })
-        })
-        .then(res => {
-            if (!res.ok) {
-                return res.json().then(errData => {
-                    const apiMsg = errData?.error?.message || `HTTP ${res.status}`;
-                    if (res.status === 429) throw new Error('RATE_LIMIT:' + apiMsg);
-                    if (res.status === 401 || res.status === 403) throw new Error('INVALID_KEY:' + apiMsg);
-                    throw new Error('HTTP_' + res.status + ':' + apiMsg);
-                }).catch(e => { throw e; });
-            }
-            return res.json();
-        })
-        .then(data => {
-            let answer = '';
-            if (data.choices && data.choices[0] && data.choices[0].message) {
-                answer = data.choices[0].message.content;
-            } else {
-                answer = 'No se pudo obtener una respuesta válida de la IA.';
-            }
-            const formatted = markdownToHtml(answer);
-            typeText(responseContainer, formatted, 8);
-        })
-        .catch(err => {
-            const detail = err.message.includes(':') ? err.message.split(':').slice(1).join(':').trim() : '';
-            if (err.message.startsWith('RATE_LIMIT')) {
-                responseContainer.innerHTML = `<span class="term-yellow">⚠ Límite de peticiones alcanzado.</span>\n<span class="term-dim">${detail || 'El plan gratuito permite 30 peticiones/min. Espera unos segundos.'}</span>`;
-            } else if (err.message.startsWith('INVALID_KEY')) {
-                responseContainer.innerHTML = `<span class="term-error">✘ API Key inválida o sin permisos.</span>\n<span class="term-dim">${detail || 'Verifica tu clave en console.groq.com.'}</span>\n<span class="term-dim">Vuelve a ejecutar: ia --key TU_KEY</span>`;
-                localStorage.removeItem('portfolio_gemini_key');
-            } else {
-                responseContainer.innerHTML = `<span class="term-error">✘ Error: ${err.message}</span>\n<span class="term-dim">Verifica tu conexión a internet e inténtalo de nuevo.</span>`;
-            }
-            output.scrollTop = output.scrollHeight;
-        });
     }
 
     function handleCommand(raw) {
-        const cmd = raw.trim().toLowerCase();
+        const normalized = raw.trim().toLowerCase().replace(/\s+/g, ' ');
+        if (normalized === '') return;
 
-        if (cmd === '') return;
-
-        if (cmd.startsWith('ia')) {
-            handleIaCommand(raw);
-            return;
-        }
+        const cmd = ALIASES[normalized] || normalized;
 
         if (cmd === 'clear') {
             output.innerHTML = '<div class="terminal-welcome"><span class="term-dim">Terminal limpiada. Escribe <span class="term-highlight">help</span> para ver los comandos.</span></div>';
@@ -530,19 +437,49 @@ Siempre buscando aprender y evolucionar. 🚀
 
         const fn = COMMANDS[cmd];
         if (fn) {
-            const result = fn();
-            if (result !== null) appendBlock(raw, result);
+            appendBlock(raw, fn());
         } else {
-            appendBlock(raw, `<span class="term-error">bash: ${escapeHtml(cmd)}: comando no encontrado.</span>\n<span class="term-dim">Escribe <span class="term-highlight">help</span> para ver los comandos disponibles.</span>`);
+            appendBlock(raw,
+                `<span class="term-error">bash: ${escapeHtml(normalized)}: comando no encontrado.</span>\n` +
+                '<span class="term-dim">Escribe <span class="term-highlight">help</span> para ver los comandos disponibles.</span>');
         }
     }
 
-    input.addEventListener('keydown', (e) => {
+    /* ---- Historial (↑ ↓) y autocompletado (Tab) ---- */
+
+    const history = [];
+    let historyIndex = 0;
+    const completions = [...Object.keys(COMMANDS), 'clear'];
+
+    input.addEventListener('keydown', e => {
         if (e.key === 'Enter') {
             const val = input.value;
             input.value = '';
+            if (val.trim()) history.push(val);
+            historyIndex = history.length;
             handleCommand(val);
+        } else if (e.key === 'ArrowUp') {
+            if (historyIndex > 0) {
+                historyIndex--;
+                input.value = history[historyIndex];
+            }
+            e.preventDefault();
+        } else if (e.key === 'ArrowDown') {
+            if (historyIndex < history.length) {
+                historyIndex++;
+                input.value = history[historyIndex] || '';
+            }
+            e.preventDefault();
+        } else if (e.key === 'Tab') {
+            const val = input.value.trim().toLowerCase();
+            if (!val) return;
+            const matches = completions.filter(c => c.startsWith(val));
+            e.preventDefault();
+            if (matches.length === 1) {
+                input.value = matches[0];
+            } else if (matches.length > 1) {
+                appendBlock(input.value, matches.join('   '));
+            }
         }
     });
-
 })();

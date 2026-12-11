@@ -48,14 +48,13 @@ if (yearEl) yearEl.textContent = new Date().getFullYear();
         'Testing automatizado'
     ];
 
-    if (prefersReducedMotion) {
-        typing.textContent = texts[0];
-        return;
-    }
+    // La primera frase ya viene completa en el HTML: se lee entera desde el primer momento.
+    typing.textContent = texts[0];
+    if (prefersReducedMotion) return;
 
     let textIndex = 0;
-    let charIndex = 0;
-    let deleting = false;
+    let charIndex = texts[0].length;
+    let deleting = true;
 
     function tick() {
         const current = texts[textIndex];
@@ -76,7 +75,8 @@ if (yearEl) yearEl.textContent = new Date().getFullYear();
         setTimeout(tick, delay);
     }
 
-    tick();
+    // Pausa larga antes de empezar a cambiar de frase
+    setTimeout(tick, 3500);
 })();
 
 /* ==========================================================================
@@ -84,6 +84,7 @@ if (yearEl) yearEl.textContent = new Date().getFullYear();
    ========================================================================== */
 
 (function () {
+    // Las secciones aparecen un poco antes de entrar en pantalla, para que nunca se vean a medias
     const revealObserver = new IntersectionObserver((entries, obs) => {
         entries.forEach(entry => {
             if (entry.isIntersecting) {
@@ -91,53 +92,16 @@ if (yearEl) yearEl.textContent = new Date().getFullYear();
                 obs.unobserve(entry.target);
             }
         });
-    }, { threshold: 0.1 });
+    }, { threshold: 0, rootMargin: '0px 0px -8% 0px' });
 
     document.querySelectorAll('.hidden').forEach(el => revealObserver.observe(el));
 
-    // Los contadores con data-count se calculan a partir del propio contenido de la página,
+    // Los valores reales ya están escritos en el HTML (se ven aunque no haya JavaScript).
+    // Los que tienen data-count se recalculan a partir de la propia página,
     // así nunca se desfasan al añadir o quitar tecnologías o certificaciones.
-    const counters = document.querySelectorAll('.counter');
-
-    counters.forEach(counter => {
-        const selector = counter.dataset.count;
-        const target = selector
-            ? document.querySelectorAll(selector).length
-            : Number(counter.dataset.target) || 0;
-        counter.dataset.target = target;
-        if (prefersReducedMotion) {
-            counter.textContent = target + (counter.dataset.suffix || '');
-        }
+    document.querySelectorAll('.counter[data-count]').forEach(counter => {
+        counter.textContent = document.querySelectorAll(counter.dataset.count).length;
     });
-
-    if (prefersReducedMotion) return;
-
-    function animateCounter(counter) {
-        const target = Number(counter.dataset.target);
-        const suffix = counter.dataset.suffix || '';
-        const duration = 1200;
-        const start = performance.now();
-
-        function frame(now) {
-            const progress = Math.min((now - start) / duration, 1);
-            const eased = 1 - Math.pow(1 - progress, 3);
-            counter.textContent = Math.round(target * eased) + (progress === 1 ? suffix : '');
-            if (progress < 1) requestAnimationFrame(frame);
-        }
-
-        requestAnimationFrame(frame);
-    }
-
-    const counterObserver = new IntersectionObserver((entries, obs) => {
-        entries.forEach(entry => {
-            if (entry.isIntersecting) {
-                animateCounter(entry.target);
-                obs.unobserve(entry.target);
-            }
-        });
-    }, { threshold: 0.5 });
-
-    counters.forEach(counter => counterObserver.observe(counter));
 })();
 
 /* ==========================================================================
@@ -409,7 +373,7 @@ limpio, el testing y la automatización.`,
         const cmd = ALIASES[normalized] || normalized;
 
         if (cmd === 'clear') {
-            output.innerHTML = '<div class="terminal-welcome"><span class="term-dim">Terminal limpiada. Escribe <span class="term-highlight">help</span> para ver los comandos.</span></div>';
+            output.innerHTML = '<div class="terminal-welcome">Terminal limpiada. Escribe <span class="term-highlight">help</span> o pulsa un comando de abajo.</div>';
             return;
         }
 
@@ -463,11 +427,8 @@ limpio, el testing y la automatización.`,
 
     /* ---- Comandos rápidos (botones bajo la consola) ---- */
 
-    let introCancelled = false;
-
     document.querySelectorAll('.terminal-chips [data-cmd]').forEach(button => {
         button.addEventListener('click', () => {
-            introCancelled = true;
             const cmd = button.dataset.cmd;
             history.push(cmd);
             historyIndex = history.length;
@@ -475,34 +436,7 @@ limpio, el testing y la automatización.`,
         });
     });
 
-    /* ---- Demo inicial: escribe "whoami" sola para que se vea que la consola funciona ---- */
-
-    ['keydown', 'pointerdown'].forEach(evt =>
-        body.addEventListener(evt, () => { introCancelled = true; }, { once: true }));
-
-    function playIntro(text) {
-        if (prefersReducedMotion) {
-            handleCommand(text);
-            return;
-        }
-        let i = 0;
-        (function typeNext() {
-            if (introCancelled) {
-                input.value = '';
-                return;
-            }
-            if (i < text.length) {
-                input.value += text[i++];
-                setTimeout(typeNext, 110);
-            } else {
-                setTimeout(() => {
-                    if (introCancelled) return;
-                    input.value = '';
-                    handleCommand(text);
-                }, 350);
-            }
-        })();
-    }
-
-    setTimeout(() => playIntro('whoami'), 900);
+    // El resultado de "whoami" ya viene escrito en el HTML: cuenta como primer comando del historial
+    history.push('whoami');
+    historyIndex = history.length;
 })();

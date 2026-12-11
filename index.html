@@ -58,7 +58,7 @@
 
 <body>
 
-    <a href="#sobre" class="skip-link">Saltar al contenido</a>
+    <a href="#main" class="skip-link">Saltar al contenido</a>
 
     <header>
 
@@ -86,7 +86,7 @@
 
     </header>
 
-    <main>
+    <main id="main" tabindex="-1">
 
         <!-- ================================================================
              PORTADA
@@ -99,8 +99,8 @@
                     <img src="img/foto.jpg" alt="Foto de Antonio Caparrós" class="profile-img" width="72"
                         height="72">
                     <div>
-                        <p class="hero-hello">&gt; hola, soy</p>
                         <p class="hero-status"><span class="availability-dot"></span> Abierto a nuevas oportunidades</p>
+                        <p class="hero-hello">&gt; hola, soy</p>
                     </div>
                 </div>
 
@@ -108,7 +108,7 @@
 
                 <p class="hero-role">
                     Desarrollador de Software<span class="role-sep">//</span><span id="typing"
-                        aria-hidden="true"></span><span class="typing-cursor" aria-hidden="true">▌</span>
+                        aria-hidden="true">COBOL y Mainframe</span><span class="typing-cursor" aria-hidden="true">▌</span>
                     <span class="sr-only">COBOL y mainframe, sistemas bancarios críticos, Full Stack Java y Angular,
                         testing automatizado</span>
                 </p>
@@ -123,17 +123,20 @@
                     <a href="#contacto" class="btn">Hablemos <i data-lucide="arrow-right" class="btn-icon"></i></a>
                     <a href="assets/antonio_caparros_curriculum.pdf" class="btn-outline"
                         download="Antonio_Caparros_CV.pdf">
-                        <i data-lucide="download" class="btn-icon"></i> Descargar CV
+                        <i data-lucide="download" class="btn-icon"></i> Descargar CV (PDF)
                     </a>
                 </div>
 
                 <ul class="hero-social" aria-label="Perfiles">
                     <li><a href="https://github.com/tonicaparuiz" target="_blank" rel="noopener noreferrer"
-                            aria-label="GitHub"><i class="devicon-github-original"></i></a></li>
+                            aria-label="GitHub"><i class="devicon-github-original"></i><span
+                                class="social-label">github</span></a></li>
                     <li><a href="https://www.linkedin.com/in/antonio-caparros-ruiz-648124263/" target="_blank"
-                            rel="noopener noreferrer" aria-label="LinkedIn"><i class="devicon-linkedin-plain"></i></a>
+                            rel="noopener noreferrer" aria-label="LinkedIn"><i class="devicon-linkedin-plain"></i><span
+                                class="social-label">linkedin</span></a>
                     </li>
-                    <li><a href="mailto:tonicaparrosruiz@gmail.com" aria-label="Email"><i data-lucide="mail"></i></a>
+                    <li><a href="mailto:tonicaparrosruiz@gmail.com" aria-label="Email"><i data-lucide="mail"></i><span
+                                class="social-label">email</span></a>
                     </li>
                 </ul>
 
@@ -151,15 +154,28 @@
                             <span class="dot dot-green"></span>
                         </div>
                         <div class="terminal-title">antonio@caparros-pc: ~</div>
-                        <div class="terminal-header-right">bash</div>
                     </div>
 
                     <div class="terminal-body" id="terminal-body">
                         <div class="terminal-output" id="terminal-output" aria-live="polite">
                             <div class="terminal-welcome">
-                                <span class="term-dim">Último acceso: hoy en ttys001</span><br>
-                                Escribe <span class="term-highlight">help</span> para ver los comandos.<br>
+                                Escribe <span class="term-highlight">help</span> o pulsa un comando de abajo.<br>
                                 <span class="term-dim">↑ ↓ historial · Tab autocompletar</span>
+                            </div>
+                            <!-- Resultado de "whoami" ya escrito: se ve desde el primer momento, también sin JavaScript -->
+                            <div class="terminal-line-block">
+                                <div class="terminal-cmd-echo"><span class="term-green">antonio</span><span
+                                        class="term-dim">@</span><span class="term-blue">caparros-pc</span><span
+                                        class="term-dim">:~$</span> whoami</div>
+<div class="terminal-response"><span class="term-bold">Antonio Caparrós Ruiz</span>
+<span class="term-dim">──────────────────────────────────────</span>
+<span class="term-yellow">Rol       </span>  Desarrollador de Software (COBOL · Java · Angular)
+<span class="term-yellow">Empresa   </span>  Viewnext (Grupo IBM)
+<span class="term-yellow">Proyecto  </span>  Cajamar — Medios de Pago
+<span class="term-yellow">Ubicación </span>  Almería, España
+<span class="term-yellow">Formación </span>  DAW + DAM
+<span class="term-dim">──────────────────────────────────────</span>
+<span class="term-green">✔</span> Abierto a nuevas oportunidades</div>
                             </div>
                         </div>
                         <div class="terminal-input-line">
@@ -191,24 +207,23 @@
         <section class="facts" aria-label="Resumen">
 
             <div class="fact">
-                <p class="fact-value"><span class="counter" data-target="2" data-suffix="+">0</span></p>
+                <p class="fact-value"><span class="counter">2+</span></p>
                 <p class="fact-label">años de experiencia</p>
             </div>
 
             <div class="fact">
-                <p class="fact-value"><span class="counter" data-count=".tech-badges span">0</span></p>
+                <p class="fact-value"><span class="counter" data-count=".tech-badges span">26</span></p>
                 <p class="fact-label">tecnologías</p>
             </div>
 
             <div class="fact">
-                <p class="fact-value"><span class="counter" data-count=".cert-list li">0</span></p>
+                <p class="fact-value"><span class="counter" data-count=".cert-list li">7</span></p>
                 <p class="fact-label">certificaciones</p>
             </div>
 
             <ul class="fact-list">
                 <li><i data-lucide="map-pin"></i> Almería, España</li>
-                <li><i data-lucide="building-2"></i> Viewnext (Grupo IBM)</li>
-                <li><i data-lucide="graduation-cap"></i> DAW + DAM</li>
+                <li><i data-lucide="graduation-cap"></i> Técnico Superior DAW + DAM</li>
                 <li><i data-lucide="car"></i> Carnet B y vehículo propio</li>
             </ul>
 
@@ -221,7 +236,7 @@
 
             <div class="section-head">
                 <p class="eyebrow"><span>01</span> // sobre mí</p>
-                <h2>Del mainframe a la web moderna</h2>
+                <h2>Mainframe y web moderna</h2>
             </div>
 
             <div class="about-grid">
@@ -241,13 +256,13 @@
 
                     <p>
                         Me interesa la <strong>resolución de problemas complejos</strong>, el código limpio y la
-                        <strong>automatización de procesos</strong>. Mi objetivo es combinar la experiencia en
-                        sistemas críticos con el desarrollo Full Stack moderno (Java, Angular).
+                        <strong>automatización de procesos</strong>. Quiero seguir creciendo tanto en sistemas
+                        críticos como en desarrollo Full Stack (Java, Angular).
                     </p>
 
                     <blockquote class="about-quote">
                         <p>“La frase más peligrosa del lenguaje es: ‘Siempre lo hemos hecho así’.”</p>
-                        <cite>— Grace Hopper, creadora de COBOL</cite>
+                        <cite>— Grace Hopper, pionera de COBOL</cite>
                     </blockquote>
 
                 </div>
@@ -297,6 +312,7 @@
                         <h3>Técnico en Mantenimiento Informático</h3>
                         <p class="timeline-company">Viewnext (Grupo IBM) <span>· Cliente: Cajamar — Área de Medios de
                                 Pago</span></p>
+                        <p class="timeline-role">Funciones: desarrollo COBOL, DB2 y JCL sobre mainframe IBM</p>
 
                         <p>
                             Integrado en el equipo de soporte y mantenimiento de los sistemas bancarios críticos de
@@ -310,15 +326,15 @@
                             <li><strong>Desarrollo COBOL correctivo y evolutivo:</strong> modificación y extensión de
                                 programas batch sobre mainframe IBM para adaptarse a nuevas normativas y requerimientos
                                 de negocio.</li>
-                            <li><strong>Consultas avanzadas SQL/DB2:</strong> extracción, auditoría y corrección de
-                                datos directamente sobre bases de datos relacionales en producción.</li>
-                            <li><strong>Análisis funcional:</strong> evaluación del impacto operativo y técnico de
-                                nuevas peticiones, coordinando con el cliente para priorizar cambios.</li>
                             <li><strong>Resolución de descuadres contables:</strong> detección y corrección de
                                 inconsistencias en transacciones financieras, evitando impactos económicos directos.
                             </li>
+                            <li><strong>Consultas avanzadas SQL/DB2:</strong> extracción, auditoría y corrección de
+                                datos directamente sobre bases de datos relacionales en producción.</li>
                             <li><strong>JCL y trabajos batch:</strong> gestión y optimización de flujos de trabajo
                                 automatizados en el entorno mainframe.</li>
+                            <li><strong>Análisis funcional:</strong> evaluación del impacto operativo y técnico de
+                                nuevas peticiones, coordinando con el cliente para priorizar cambios.</li>
                         </ul>
 
                         <div class="tags">
@@ -529,7 +545,7 @@
 
                 </article>
 
-                <article class="project-card">
+                <article class="project-card project-card-light">
 
                     <div class="project-header">
                         <span class="project-icon"><i data-lucide="terminal"></i></span>
@@ -572,6 +588,7 @@
             <div class="section-head">
                 <p class="eyebrow"><span>04</span> // tecnologías</p>
                 <h2>Con qué trabajo</h2>
+                <p class="skills-note">Resaltadas en ámbar, las que forman mi stack principal.</p>
             </div>
 
             <div class="skills-list">
@@ -579,11 +596,11 @@
                 <div class="tech-group">
                     <h3><i data-lucide="server"></i> Backend y Mainframe</h3>
                     <div class="tech-badges">
-                        <span><i class="devicon-cobol-plain colored"></i> COBOL</span>
-                        <span><i data-lucide="file-code" class="tech-icon-lucide"></i> JCL</span>
-                        <span><i class="devicon-java-plain colored"></i> Java</span>
+                        <span class="core"><i class="devicon-cobol-plain colored"></i> COBOL</span>
+                        <span class="core"><i data-lucide="file-code" class="tech-icon-lucide"></i> JCL</span>
+                        <span class="core"><i class="devicon-java-plain colored"></i> Java</span>
                         <span><i data-lucide="app-window" class="tech-icon-lucide"></i> JavaFX</span>
-                        <span><i class="devicon-csharp-plain colored"></i> C#</span>
+                        <span class="core"><i class="devicon-csharp-plain colored"></i> C#</span>
                         <span><i class="devicon-dot-net-plain colored"></i> ASP.NET</span>
                         <span><i class="devicon-python-plain colored"></i> Python</span>
                         <span><i class="devicon-php-plain colored"></i> PHP</span>
@@ -594,7 +611,7 @@
                 <div class="tech-group">
                     <h3><i data-lucide="layout"></i> Frontend</h3>
                     <div class="tech-badges">
-                        <span><i class="devicon-angular-plain colored"></i> Angular</span>
+                        <span class="core"><i class="devicon-angular-plain colored"></i> Angular</span>
                         <span><i class="devicon-javascript-plain colored"></i> JavaScript</span>
                         <span><i class="devicon-html5-plain colored"></i> HTML5</span>
                         <span><i class="devicon-css3-plain colored"></i> CSS3</span>
@@ -607,8 +624,8 @@
                 <div class="tech-group">
                     <h3><i data-lucide="database"></i> Bases de datos</h3>
                     <div class="tech-badges">
-                        <span><i data-lucide="database" class="tech-icon-lucide"></i> SQL</span>
-                        <span><i data-lucide="database" class="tech-icon-lucide"></i> DB2</span>
+                        <span class="core"><i data-lucide="database" class="tech-icon-lucide"></i> SQL</span>
+                        <span class="core"><i data-lucide="database" class="tech-icon-lucide"></i> DB2</span>
                         <span><i class="devicon-microsoftsqlserver-plain colored"></i> SQL Server</span>
                         <span><i class="devicon-mongodb-plain colored"></i> MongoDB</span>
                     </div>
@@ -733,7 +750,7 @@
                         </li>
                         <li>
                             <a href="assets/antonio_caparros_curriculum.pdf" download="Antonio_Caparros_CV.pdf"><i
-                                    data-lucide="file-text"></i> Currículum (PDF)</a>
+                                    data-lucide="file-text"></i> Descargar CV (PDF)</a>
                         </li>
                     </ul>
 
@@ -756,8 +773,8 @@
                     </div>
 
                     <div class="form-group">
-                        <label for="subject">Asunto</label>
-                        <input type="text" id="subject" name="subject" placeholder="Asunto del mensaje" required>
+                        <label for="subject">Asunto <span class="label-optional">(opcional)</span></label>
+                        <input type="text" id="subject" name="subject" placeholder="Por ejemplo: oferta de empleo">
                     </div>
 
                     <div class="form-group">

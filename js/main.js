@@ -3,7 +3,6 @@
    ========================================================================== */
 
 const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-const isMobile = window.matchMedia('(max-width: 768px)').matches;
 
 if (window.lucide) {
     lucide.createIcons();
@@ -142,32 +141,26 @@ if (yearEl) yearEl.textContent = new Date().getFullYear();
 })();
 
 /* ==========================================================================
-   FONDO DE PARTÍCULAS
+   MENÚ: RESALTAR LA SECCIÓN VISIBLE
    ========================================================================== */
 
-if (window.particlesJS && !prefersReducedMotion) {
-    particlesJS('particles-js', {
-        particles: {
-            number: { value: isMobile ? 30 : 70, density: { enable: true, value_area: 800 } },
-            color: { value: '#ffffff' },
-            shape: { type: 'circle' },
-            opacity: { value: 0.25, random: false },
-            size: { value: 3, random: true },
-            line_linked: { enable: true, distance: 150, color: '#ffffff', opacity: 0.2, width: 1 },
-            move: { enable: true, speed: 1.2, direction: 'none', out_mode: 'out' }
-        },
-        interactivity: {
-            detect_on: 'window',
-            events: {
-                onhover: { enable: !isMobile, mode: 'repulse' },
-                onclick: { enable: false },
-                resize: true
-            },
-            modes: { repulse: { distance: 60, duration: 0.4 } }
-        },
-        retina_detect: true
-    });
-}
+(function () {
+    const links = document.querySelectorAll('#nav-menu a[href^="#"]');
+    const sections = [...links]
+        .map(link => document.querySelector(link.getAttribute('href')))
+        .filter(Boolean);
+
+    const activeObserver = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+            if (!entry.isIntersecting) return;
+            links.forEach(link => {
+                link.classList.toggle('active', link.getAttribute('href') === '#' + entry.target.id);
+            });
+        });
+    }, { rootMargin: '-45% 0px -50% 0px' });
+
+    sections.forEach(section => activeObserver.observe(section));
+})();
 
 /* ==========================================================================
    FORMULARIO DE CONTACTO (envío sin salir de la página)
@@ -212,36 +205,15 @@ if (window.particlesJS && !prefersReducedMotion) {
    ========================================================================== */
 
 (function () {
-    const toggle = document.getElementById('chat-toggle');
-    const widget = document.getElementById('chat-widget');
     const input = document.getElementById('terminal-input');
     const output = document.getElementById('terminal-output');
     const body = document.getElementById('terminal-body');
 
-    if (!toggle || !widget || !input || !output) return;
+    if (!input || !output || !body) return;
 
-    /* ---- Abrir / cerrar ---- */
-
-    function setOpen(open) {
-        widget.classList.toggle('open', open);
-        toggle.classList.toggle('open', open);
-        widget.setAttribute('aria-hidden', String(!open));
-        toggle.setAttribute('aria-expanded', String(open));
-        toggle.setAttribute('aria-label', open ? 'Cerrar consola' : 'Abrir consola');
-        if (open) {
-            setTimeout(() => input.focus(), 100);
-        }
-    }
-
-    toggle.addEventListener('click', () => setOpen(!widget.classList.contains('open')));
-    document.addEventListener('keydown', e => {
-        if (e.key === 'Escape' && widget.classList.contains('open')) {
-            setOpen(false);
-            toggle.focus();
-        }
-    });
+    // Clic en la consola = foco en el campo (sin hacer scroll de la página)
     body.addEventListener('click', () => {
-        if (!window.getSelection().toString()) input.focus();
+        if (!window.getSelection().toString()) input.focus({ preventScroll: true });
     });
 
     /* ---- Comandos ---- */
@@ -488,4 +460,49 @@ limpio, el testing y la automatización.`,
             }
         }
     });
+
+    /* ---- Comandos rápidos (botones bajo la consola) ---- */
+
+    let introCancelled = false;
+
+    document.querySelectorAll('.terminal-chips [data-cmd]').forEach(button => {
+        button.addEventListener('click', () => {
+            introCancelled = true;
+            const cmd = button.dataset.cmd;
+            history.push(cmd);
+            historyIndex = history.length;
+            handleCommand(cmd);
+        });
+    });
+
+    /* ---- Demo inicial: escribe "whoami" sola para que se vea que la consola funciona ---- */
+
+    ['keydown', 'pointerdown'].forEach(evt =>
+        body.addEventListener(evt, () => { introCancelled = true; }, { once: true }));
+
+    function playIntro(text) {
+        if (prefersReducedMotion) {
+            handleCommand(text);
+            return;
+        }
+        let i = 0;
+        (function typeNext() {
+            if (introCancelled) {
+                input.value = '';
+                return;
+            }
+            if (i < text.length) {
+                input.value += text[i++];
+                setTimeout(typeNext, 110);
+            } else {
+                setTimeout(() => {
+                    if (introCancelled) return;
+                    input.value = '';
+                    handleCommand(text);
+                }, 350);
+            }
+        })();
+    }
+
+    setTimeout(() => playIntro('whoami'), 900);
 })();

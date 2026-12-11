@@ -17,6 +17,7 @@
         content="Antonio Caparrós, Antonio Caparrós Ruiz, desarrollador COBOL, mainframe, banca, desarrollador full stack, Java, C#, Angular, portfolio, Almería, España">
     <meta name="author" content="Antonio Caparrós">
     <meta name="robots" content="index, follow">
+    <meta name="theme-color" content="#0a0d12">
 
     <!-- URL pública del portfolio: cámbiala aquí y en og:url / og:image / twitter:image si se publica en otro dominio -->
     <link rel="canonical" href="https://portfolio-antonio-caparros.vercel.app/">
@@ -38,13 +39,14 @@
         content="Desarrollador en el sector bancario (COBOL, DB2, JCL) con formación Full Stack en Java, C# y Angular.">
     <meta name="twitter:image" content="https://portfolio-antonio-caparros.vercel.app/img/foto.jpg">
 
-    <!-- Favicon -->
+    <!-- Favicon: prompt de terminal en ámbar -->
     <link rel="icon"
-        href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>💻</text></svg>">
+        href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 rx=%2222%22 fill=%22%230a0d12%22/><text x=%2214%22 y=%2268%22 font-family=%22monospace%22 font-weight=%22700%22 font-size=%2252%22 fill=%22%23ffb547%22>&gt;_</text></svg>">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@500;600;700&display=swap"
         rel="stylesheet">
 
     <!-- Devicon (versión fijada para que una actualización no rompa los iconos) -->
@@ -56,13 +58,14 @@
 
 <body>
 
-    <div id="particles-js" aria-hidden="true"></div>
+    <a href="#sobre" class="skip-link">Saltar al contenido</a>
 
     <header>
 
         <nav>
 
-            <a href="#inicio" class="nav-logo">Antonio Caparrós</a>
+            <a href="#inicio" class="nav-logo"><span class="prompt">~/</span>antonio-caparros<span
+                    class="cursor" aria-hidden="true">_</span></a>
 
             <button class="nav-toggle" id="nav-toggle" aria-label="Abrir menú" aria-expanded="false"
                 aria-controls="nav-menu">
@@ -71,11 +74,11 @@
             </button>
 
             <ul id="nav-menu">
-                <li><a href="#sobre">Sobre mí</a></li>
-                <li><a href="#experiencia">Experiencia</a></li>
-                <li><a href="#proyectos">Proyectos</a></li>
-                <li><a href="#skills">Tecnologías</a></li>
-                <li><a href="#formacion">Formación</a></li>
+                <li><a href="#sobre"><span class="nav-num">01</span>Sobre mí</a></li>
+                <li><a href="#experiencia"><span class="nav-num">02</span>Experiencia</a></li>
+                <li><a href="#proyectos"><span class="nav-num">03</span>Proyectos</a></li>
+                <li><a href="#skills"><span class="nav-num">04</span>Tecnologías</a></li>
+                <li><a href="#formacion"><span class="nav-num">05</span>Formación</a></li>
                 <li><a href="#contacto" class="nav-cta">Contacto</a></li>
             </ul>
 
@@ -85,111 +88,145 @@
 
     <main>
 
+        <!-- ================================================================
+             PORTADA
+             ================================================================ -->
         <section class="hero" id="inicio">
 
-            <div class="hero-content">
+            <div class="hero-text">
 
-                <img src="img/foto.jpg" alt="Foto de Antonio Caparrós" class="profile-img" width="200" height="200">
+                <div class="hero-id">
+                    <img src="img/foto.jpg" alt="Foto de Antonio Caparrós" class="profile-img" width="72"
+                        height="72">
+                    <div>
+                        <p class="hero-hello">&gt; hola, soy</p>
+                        <p class="hero-status"><span class="availability-dot"></span> Abierto a nuevas oportunidades</p>
+                    </div>
+                </div>
 
-                <h1>Antonio Caparrós</h1>
+                <h1>Antonio<br><span class="accent">Caparrós</span></h1>
 
                 <p class="hero-role">
-                    Desarrollador de Software · <span id="typing" aria-hidden="true"></span><span
-                        class="typing-cursor" aria-hidden="true">|</span>
-                    <span class="sr-only">Desarrollador COBOL, sistemas bancarios críticos, desarrollo Full Stack y
+                    Desarrollador de Software<span class="role-sep">//</span><span id="typing"
+                        aria-hidden="true"></span><span class="typing-cursor" aria-hidden="true">▌</span>
+                    <span class="sr-only">COBOL y mainframe, sistemas bancarios críticos, Full Stack Java y Angular,
                         testing automatizado</span>
                 </p>
 
                 <p class="hero-lead">
                     Mantengo y evoluciono <strong>sistemas críticos de medios de pago</strong> en banca con
-                    COBOL, DB2 y JCL en Viewnext (Grupo IBM), y desarrollo aplicaciones web con
+                    COBOL, DB2 y JCL en Viewnext (Grupo IBM), y desarrollo aplicaciones con
                     <strong>Java, C# y Angular</strong>.
                 </p>
 
-                <div class="hero-tags">
-                    <span><i data-lucide="landmark" class="hero-icon"></i> Banca</span>
-                    <span><i data-lucide="cpu" class="hero-icon"></i> COBOL · Mainframe</span>
-                    <span><i data-lucide="database" class="hero-icon"></i> SQL · DB2</span>
-                    <span><i data-lucide="layers" class="hero-icon"></i> Full Stack</span>
-                    <span><i data-lucide="test-tube" class="hero-icon"></i> Testing</span>
-                </div>
-
                 <div class="buttons">
-                    <a href="#contacto" class="btn">Contactar</a>
+                    <a href="#contacto" class="btn">Hablemos <i data-lucide="arrow-right" class="btn-icon"></i></a>
                     <a href="assets/antonio_caparros_curriculum.pdf" class="btn-outline"
                         download="Antonio_Caparros_CV.pdf">
                         <i data-lucide="download" class="btn-icon"></i> Descargar CV
                     </a>
                 </div>
 
+                <ul class="hero-social" aria-label="Perfiles">
+                    <li><a href="https://github.com/tonicaparuiz" target="_blank" rel="noopener noreferrer"
+                            aria-label="GitHub"><i class="devicon-github-original"></i></a></li>
+                    <li><a href="https://www.linkedin.com/in/antonio-caparros-ruiz-648124263/" target="_blank"
+                            rel="noopener noreferrer" aria-label="LinkedIn"><i class="devicon-linkedin-plain"></i></a>
+                    </li>
+                    <li><a href="mailto:tonicaparrosruiz@gmail.com" aria-label="Email"><i data-lucide="mail"></i></a>
+                    </li>
+                </ul>
+
+            </div>
+
+            <!-- Consola interactiva -->
+            <div class="hero-terminal">
+
+                <div class="terminal-container" role="region" aria-label="Consola interactiva">
+
+                    <div class="terminal-header">
+                        <div class="terminal-dots" aria-hidden="true">
+                            <span class="dot dot-red"></span>
+                            <span class="dot dot-yellow"></span>
+                            <span class="dot dot-green"></span>
+                        </div>
+                        <div class="terminal-title">antonio@caparros-pc: ~</div>
+                        <div class="terminal-header-right">bash</div>
+                    </div>
+
+                    <div class="terminal-body" id="terminal-body">
+                        <div class="terminal-output" id="terminal-output" aria-live="polite">
+                            <div class="terminal-welcome">
+                                <span class="term-dim">Último acceso: hoy en ttys001</span><br>
+                                Escribe <span class="term-highlight">help</span> para ver los comandos.<br>
+                                <span class="term-dim">↑ ↓ historial · Tab autocompletar</span>
+                            </div>
+                        </div>
+                        <div class="terminal-input-line">
+                            <label for="terminal-input" class="terminal-prompt"><span
+                                    class="term-green">antonio</span><span class="term-dim">@</span><span
+                                    class="term-blue">caparros-pc</span><span class="term-dim">:~$</span></label>
+                            <input type="text" id="terminal-input" class="terminal-input" autocomplete="off"
+                                autocapitalize="off" spellcheck="false" aria-label="Comando de terminal"
+                                placeholder="escribe un comando…">
+                        </div>
+                    </div>
+
+                </div>
+
+                <div class="terminal-chips" aria-label="Comandos rápidos">
+                    <button type="button" data-cmd="whoami">whoami</button>
+                    <button type="button" data-cmd="skills">skills</button>
+                    <button type="button" data-cmd="projects">projects</button>
+                    <button type="button" data-cmd="contact">contact</button>
+                </div>
+
             </div>
 
         </section>
 
-        <section class="profile-summary hidden" aria-label="Resumen">
+        <!-- ================================================================
+             FRANJA DE DATOS
+             ================================================================ -->
+        <section class="facts" aria-label="Resumen">
 
-            <div class="summary-grid">
-
-                <div class="summary-item">
-                    <span class="summary-icon"><i data-lucide="map-pin"></i></span>
-                    <h3>Ubicación</h3>
-                    <p>Almería, España</p>
-                </div>
-
-                <div class="summary-item">
-                    <span class="summary-icon"><i data-lucide="graduation-cap"></i></span>
-                    <h3>Formación</h3>
-                    <p>DAW + DAM</p>
-                </div>
-
-                <div class="summary-item">
-                    <span class="summary-icon"><i data-lucide="building-2"></i></span>
-                    <h3>Empresa actual</h3>
-                    <p>Viewnext (Grupo IBM)</p>
-                </div>
-
-                <div class="summary-item">
-                    <span class="summary-icon"><i data-lucide="car"></i></span>
-                    <h3>Movilidad</h3>
-                    <p>Carnet B y vehículo propio</p>
-                </div>
-
+            <div class="fact">
+                <p class="fact-value"><span class="counter" data-target="2" data-suffix="+">0</span></p>
+                <p class="fact-label">años de experiencia</p>
             </div>
+
+            <div class="fact">
+                <p class="fact-value"><span class="counter" data-count=".tech-badges span">0</span></p>
+                <p class="fact-label">tecnologías</p>
+            </div>
+
+            <div class="fact">
+                <p class="fact-value"><span class="counter" data-count=".cert-list li">0</span></p>
+                <p class="fact-label">certificaciones</p>
+            </div>
+
+            <ul class="fact-list">
+                <li><i data-lucide="map-pin"></i> Almería, España</li>
+                <li><i data-lucide="building-2"></i> Viewnext (Grupo IBM)</li>
+                <li><i data-lucide="graduation-cap"></i> DAW + DAM</li>
+                <li><i data-lucide="car"></i> Carnet B y vehículo propio</li>
+            </ul>
 
         </section>
 
-        <section class="stats" aria-label="Cifras">
-
-            <div class="stat">
-                <p class="counter" data-target="2" data-suffix="+">0</p>
-                <p>Años de experiencia</p>
-            </div>
-
-            <div class="stat">
-                <p class="counter" data-count=".tech-badges span">0</p>
-                <p>Tecnologías</p>
-            </div>
-
-            <div class="stat">
-                <p class="counter" data-count=".certifications-grid .card">0</p>
-                <p>Certificaciones</p>
-            </div>
-
-        </section>
-
+        <!-- ================================================================
+             01 · SOBRE MÍ
+             ================================================================ -->
         <section id="sobre" class="hidden">
 
-            <h2>Sobre mí</h2>
+            <div class="section-head">
+                <p class="eyebrow"><span>01</span> // sobre mí</p>
+                <h2>Del mainframe a la web moderna</h2>
+            </div>
 
-            <div class="about-container">
+            <div class="about-grid">
 
                 <div class="about-text">
-
-                    <div class="about-quote">
-                        <i data-lucide="quote" class="quote-icon"></i>
-                        <p>“La frase más peligrosa del lenguaje es: 'Siempre lo hemos hecho así'.”</p>
-                        <cite>— Grace Hopper</cite>
-                    </div>
 
                     <p>
                         Soy Antonio Caparrós Ruiz, Técnico Superior en <strong>Desarrollo de Aplicaciones Web
@@ -208,171 +245,174 @@
                         sistemas críticos con el desarrollo Full Stack moderno (Java, Angular).
                     </p>
 
-                    <ul class="about-quick-facts">
-                        <li><i data-lucide="check-circle-2"></i> <span><strong>Doble titulación:</strong> DAW +
-                                DAM</span></li>
-                        <li><i data-lucide="check-circle-2"></i> <span><strong>Sistemas críticos:</strong> entornos
-                                bancarios reales 24/7</span></li>
-                        <li><i data-lucide="check-circle-2"></i> <span><strong>Forma de trabajar:</strong> código
-                                limpio, testing y automatización</span></li>
-                    </ul>
+                    <blockquote class="about-quote">
+                        <p>“La frase más peligrosa del lenguaje es: ‘Siempre lo hemos hecho así’.”</p>
+                        <cite>— Grace Hopper, creadora de COBOL</cite>
+                    </blockquote>
 
                 </div>
 
-                <div class="about-highlights">
-
-                    <div class="highlight-card">
-                        <h3><i data-lucide="landmark"></i> Banca</h3>
-                        <p>Trabajo diario sobre sistemas críticos de producción.</p>
+                <div class="code-card" aria-label="Perfil en formato JSON">
+                    <div class="code-card-header">
+                        <span class="code-file"><i data-lucide="file-json"></i> perfil.json</span>
                     </div>
-
-                    <div class="highlight-card">
-                        <h3><i data-lucide="code-2"></i> Desarrollo</h3>
-                        <p>COBOL, SQL, Java, C# y Angular.</p>
-                    </div>
-
-                    <div class="highlight-card">
-                        <h3><i data-lucide="bot"></i> Automatización</h3>
-                        <p>Testing automatizado con Selenium y Python.</p>
-                    </div>
-
-                    <div class="highlight-card">
-                        <h3><i data-lucide="book-open"></i> Aprendizaje</h3>
-                        <p>Formación continua en IA y nuevas tecnologías.</p>
-                    </div>
-
+<pre><code><span class="c-p">{</span>
+  <span class="c-k">"nombre"</span>: <span class="c-s">"Antonio Caparrós Ruiz"</span>,
+  <span class="c-k">"rol"</span>: <span class="c-s">"Desarrollador de Software"</span>,
+  <span class="c-k">"sector"</span>: <span class="c-s">"Banca · Medios de pago"</span>,
+  <span class="c-k">"mainframe"</span>: [<span class="c-s">"COBOL"</span>, <span class="c-s">"DB2"</span>, <span class="c-s">"JCL"</span>],
+  <span class="c-k">"fullStack"</span>: [<span class="c-s">"Java"</span>, <span class="c-s">"C#"</span>, <span class="c-s">"Angular"</span>],
+  <span class="c-k">"testing"</span>: [<span class="c-s">"Selenium"</span>, <span class="c-s">"Python"</span>],
+  <span class="c-k">"formacion"</span>: [<span class="c-s">"DAW"</span>, <span class="c-s">"DAM"</span>],
+  <span class="c-k">"ubicacion"</span>: <span class="c-s">"Almería, España"</span>,
+  <span class="c-k">"disponible"</span>: <span class="c-b">true</span>
+<span class="c-p">}</span></code></pre>
                 </div>
 
             </div>
 
         </section>
 
+        <!-- ================================================================
+             02 · EXPERIENCIA
+             ================================================================ -->
         <section id="experiencia" class="hidden">
 
-            <h2>Experiencia profesional</h2>
+            <div class="section-head">
+                <p class="eyebrow"><span>02</span> // experiencia</p>
+                <h2>Dónde he trabajado</h2>
+            </div>
 
             <div class="timeline">
 
                 <article class="timeline-item current">
 
-                    <div class="timeline-meta">
-                        <span class="timeline-badge current-badge">● Actual</span>
-                        <span class="timeline-date">Sep 2024 — Actualidad</span>
+                    <div class="timeline-when">
+                        <span class="timeline-badge current-badge"><span class="availability-dot"></span> Actual</span>
+                        <span class="timeline-date">Sep 2024 — hoy</span>
                     </div>
 
-                    <h3>Técnico en Mantenimiento Informático · <span class="company-name">Viewnext (Grupo IBM)</span>
-                    </h3>
-                    <p class="timeline-client"><i data-lucide="building-2" class="inline-icon"></i> Cliente:
-                        <strong>Cajamar — Área de Medios de Pago</strong>
-                    </p>
+                    <div class="timeline-body">
 
-                    <p>
-                        Integrado en el equipo de soporte y mantenimiento de los sistemas bancarios críticos de
-                        Cajamar, responsable de asegurar la disponibilidad y evolución continua de los medios de pago.
-                    </p>
+                        <h3>Técnico en Mantenimiento Informático</h3>
+                        <p class="timeline-company">Viewnext (Grupo IBM) <span>· Cliente: Cajamar — Área de Medios de
+                                Pago</span></p>
 
-                    <ul>
-                        <li><strong>Gestión de incidencias críticas en producción:</strong> análisis, triaje y
-                            resolución de fallos en entornos 24/7 de alta disponibilidad bancaria.</li>
-                        <li><strong>Desarrollo COBOL correctivo y evolutivo:</strong> modificación y extensión de
-                            programas batch sobre mainframe IBM para adaptarse a nuevas normativas y requerimientos de
-                            negocio.</li>
-                        <li><strong>Consultas avanzadas SQL/DB2:</strong> extracción, auditoría y corrección de datos
-                            directamente sobre bases de datos relacionales en producción.</li>
-                        <li><strong>Análisis funcional:</strong> evaluación del impacto operativo y técnico de nuevas
-                            peticiones, coordinando con el cliente para priorizar cambios.</li>
-                        <li><strong>Resolución de descuadres contables:</strong> detección y corrección de
-                            inconsistencias en transacciones financieras, evitando impactos económicos directos.</li>
-                        <li><strong>JCL y trabajos batch:</strong> gestión y optimización de flujos de trabajo
-                            automatizados en el entorno mainframe.</li>
-                    </ul>
+                        <p>
+                            Integrado en el equipo de soporte y mantenimiento de los sistemas bancarios críticos de
+                            Cajamar, responsable de asegurar la disponibilidad y evolución continua de los medios de
+                            pago.
+                        </p>
 
-                    <div class="timeline-tech">
-                        <span>COBOL</span>
-                        <span>DB2</span>
-                        <span>SQL</span>
-                        <span>JCL</span>
-                        <span>Mainframe IBM</span>
-                        <span>Medios de Pago</span>
-                    </div>
+                        <ul>
+                            <li><strong>Gestión de incidencias críticas en producción:</strong> análisis, triaje y
+                                resolución de fallos en entornos 24/7 de alta disponibilidad bancaria.</li>
+                            <li><strong>Desarrollo COBOL correctivo y evolutivo:</strong> modificación y extensión de
+                                programas batch sobre mainframe IBM para adaptarse a nuevas normativas y requerimientos
+                                de negocio.</li>
+                            <li><strong>Consultas avanzadas SQL/DB2:</strong> extracción, auditoría y corrección de
+                                datos directamente sobre bases de datos relacionales en producción.</li>
+                            <li><strong>Análisis funcional:</strong> evaluación del impacto operativo y técnico de
+                                nuevas peticiones, coordinando con el cliente para priorizar cambios.</li>
+                            <li><strong>Resolución de descuadres contables:</strong> detección y corrección de
+                                inconsistencias en transacciones financieras, evitando impactos económicos directos.
+                            </li>
+                            <li><strong>JCL y trabajos batch:</strong> gestión y optimización de flujos de trabajo
+                                automatizados en el entorno mainframe.</li>
+                        </ul>
 
-                </article>
+                        <div class="tags">
+                            <span>COBOL</span>
+                            <span>DB2</span>
+                            <span>SQL</span>
+                            <span>JCL</span>
+                            <span>Mainframe IBM</span>
+                            <span>Medios de Pago</span>
+                        </div>
 
-                <article class="timeline-item">
-
-                    <div class="timeline-meta">
-                        <span class="timeline-badge">● 2024</span>
-                        <span class="timeline-date">Abr 2024 — Jun 2024</span>
-                    </div>
-
-                    <h3>Tester con IA Generativa (Prácticas) · <span class="company-name">Viewnext (Grupo IBM)</span>
-                    </h3>
-                    <p class="timeline-client"><i data-lucide="flask-conical" class="inline-icon"></i> Modalidad:
-                        <strong>Formación en alternancia (FCT)</strong>
-                    </p>
-
-                    <p>
-                        Incorporación al equipo de calidad de software de Viewnext, enfocada en explorar el uso de
-                        Inteligencia Artificial Generativa para mejorar la eficiencia en procesos de testing.
-                    </p>
-
-                    <ul>
-                        <li><strong>Diseño y ejecución de pruebas funcionales web</strong> usando Selenium IDE sobre
-                            aplicaciones empresariales internas.</li>
-                        <li><strong>Automatización de suites de pruebas</strong> con Selenium WebDriver y Python,
-                            reduciendo el tiempo de regresión manual.</li>
-                        <li><strong>Aplicación de IA Generativa</strong> (ChatGPT, Copilot) para generación automática
-                            de casos de prueba y documentación técnica de tests.</li>
-                        <li><strong>Documentación técnica</strong> de resultados de pruebas y elaboración de informes
-                            de calidad para el equipo.</li>
-                    </ul>
-
-                    <div class="timeline-tech">
-                        <span>Python</span>
-                        <span>Selenium IDE</span>
-                        <span>Selenium WebDriver</span>
-                        <span>IA Generativa</span>
-                        <span>Testing QA</span>
                     </div>
 
                 </article>
 
                 <article class="timeline-item">
 
-                    <div class="timeline-meta">
-                        <span class="timeline-badge dim-badge">● 2023</span>
-                        <span class="timeline-date">Mar 2023 — Jun 2023</span>
+                    <div class="timeline-when">
+                        <span class="timeline-badge">Prácticas</span>
+                        <span class="timeline-date">Abr — Jun 2024</span>
                     </div>
 
-                    <h3>Programador Web (Prácticas) · <span class="company-name">Almerimatik</span></h3>
-                    <p class="timeline-client"><i data-lucide="users" class="inline-icon"></i> Área:
-                        <strong>Desarrollo interno — RRHH</strong>
-                    </p>
+                    <div class="timeline-body">
 
-                    <p>
-                        Desarrollo de una aplicación web de gestión de recursos humanos a medida, cubriendo
-                        el ciclo completo: diseño de base de datos, backend y frontend.
-                    </p>
+                        <h3>Tester con IA Generativa</h3>
+                        <p class="timeline-company">Viewnext (Grupo IBM) <span>· Formación en alternancia (FCT)</span>
+                        </p>
 
-                    <ul>
-                        <li><strong>Aplicación de gestión de ausencias:</strong> sistema web para control de
-                            vacaciones, bajas y festivos de empleados con paneles de administración diferenciados por
-                            rol.</li>
-                        <li><strong>Backend en C# y ASP.NET:</strong> implementación de la lógica de negocio,
-                            autenticación de usuarios y API REST interna.</li>
-                        <li><strong>Diseño de base de datos:</strong> modelado relacional y consultas sobre SQL Server,
-                            incluyendo procedimientos almacenados y vistas.</li>
-                        <li><strong>Frontend:</strong> interfaces responsivas con HTML, CSS y JavaScript integradas en
-                            el framework ASP.NET MVC.</li>
-                    </ul>
+                        <p>
+                            Incorporación al equipo de calidad de software de Viewnext, enfocada en explorar el uso de
+                            Inteligencia Artificial Generativa para mejorar la eficiencia en procesos de testing.
+                        </p>
 
-                    <div class="timeline-tech">
-                        <span>C#</span>
-                        <span>ASP.NET MVC</span>
-                        <span>SQL Server</span>
-                        <span>HTML</span>
-                        <span>CSS</span>
-                        <span>JavaScript</span>
+                        <ul>
+                            <li><strong>Diseño y ejecución de pruebas funcionales web</strong> usando Selenium IDE
+                                sobre aplicaciones empresariales internas.</li>
+                            <li><strong>Automatización de suites de pruebas</strong> con Selenium WebDriver y Python,
+                                reduciendo el tiempo de regresión manual.</li>
+                            <li><strong>Aplicación de IA Generativa</strong> (ChatGPT, Copilot) para generación
+                                automática de casos de prueba y documentación técnica de tests.</li>
+                            <li><strong>Documentación técnica</strong> de resultados de pruebas y elaboración de
+                                informes de calidad para el equipo.</li>
+                        </ul>
+
+                        <div class="tags">
+                            <span>Python</span>
+                            <span>Selenium IDE</span>
+                            <span>Selenium WebDriver</span>
+                            <span>IA Generativa</span>
+                            <span>Testing QA</span>
+                        </div>
+
+                    </div>
+
+                </article>
+
+                <article class="timeline-item">
+
+                    <div class="timeline-when">
+                        <span class="timeline-badge">Prácticas</span>
+                        <span class="timeline-date">Mar — Jun 2023</span>
+                    </div>
+
+                    <div class="timeline-body">
+
+                        <h3>Programador Web</h3>
+                        <p class="timeline-company">Almerimatik <span>· Desarrollo interno — RRHH</span></p>
+
+                        <p>
+                            Desarrollo de una aplicación web de gestión de recursos humanos a medida, cubriendo
+                            el ciclo completo: diseño de base de datos, backend y frontend.
+                        </p>
+
+                        <ul>
+                            <li><strong>Aplicación de gestión de ausencias:</strong> sistema web para control de
+                                vacaciones, bajas y festivos de empleados con paneles de administración diferenciados
+                                por rol.</li>
+                            <li><strong>Backend en C# y ASP.NET:</strong> implementación de la lógica de negocio,
+                                autenticación de usuarios y API REST interna.</li>
+                            <li><strong>Diseño de base de datos:</strong> modelado relacional y consultas sobre SQL
+                                Server, incluyendo procedimientos almacenados y vistas.</li>
+                            <li><strong>Frontend:</strong> interfaces responsivas con HTML, CSS y JavaScript
+                                integradas en el framework ASP.NET MVC.</li>
+                        </ul>
+
+                        <div class="tags">
+                            <span>C#</span>
+                            <span>ASP.NET MVC</span>
+                            <span>SQL Server</span>
+                            <span>HTML</span>
+                            <span>CSS</span>
+                            <span>JavaScript</span>
+                        </div>
+
                     </div>
 
                 </article>
@@ -381,28 +421,32 @@
 
         </section>
 
+        <!-- ================================================================
+             03 · PROYECTOS
+             ================================================================ -->
         <section id="proyectos" class="hidden">
 
-            <h2>Proyectos</h2>
+            <div class="section-head">
+                <p class="eyebrow"><span>03</span> // proyectos</p>
+                <h2>Lo que he construido</h2>
+            </div>
 
-            <div class="project-grid">
+            <article class="project-featured">
 
-                <article class="project-card featured">
+                <div class="project-featured-text">
 
-                    <div class="project-header">
-                        <span class="project-icon"><i data-lucide="gamepad-2"></i></span>
-                        <span class="project-context project-badge">TFG · DAM</span>
-                    </div>
+                    <p class="project-kicker">Proyecto destacado · TFG DAM 2024</p>
 
                     <h3>GameProgressTracker</h3>
 
                     <p>
                         Mi Trabajo de Fin de Grado de DAM: una aplicación de escritorio en Java y JavaFX, con
-                        MongoDB como base de datos, para guardar el progreso de tus videojuegos. Creas un resumen de cada partida, con notas e hitos, y retomas el
-                        juego justo donde lo dejaste. Incluye una web de presentación desde la que se descarga la app.
+                        MongoDB como base de datos, para guardar el progreso de tus videojuegos. Creas un resumen de
+                        cada partida, con notas e hitos, y retomas el juego justo donde lo dejaste. Incluye una web de
+                        presentación desde la que se descarga la app.
                     </p>
 
-                    <div class="project-tags">
+                    <div class="tags">
                         <span>Java</span>
                         <span>JavaFX</span>
                         <span>MongoDB</span>
@@ -410,21 +454,34 @@
                     </div>
 
                     <div class="project-links">
-                        <a href="https://gameprogresstracker.vercel.app/" target="_blank"
-                            rel="noopener noreferrer"><i data-lucide="external-link"></i> Ver web</a>
+                        <a href="https://gameprogresstracker.vercel.app/" target="_blank" rel="noopener noreferrer"
+                            class="btn btn-sm"><i data-lucide="external-link"></i> Ver web</a>
                         <a href="https://gameprogresstracker.vercel.app/descarga.html" target="_blank"
-                            rel="noopener noreferrer"><i data-lucide="download"></i> Descargar app</a>
+                            rel="noopener noreferrer" class="btn-outline btn-sm"><i data-lucide="download"></i>
+                            Descargar app</a>
                         <a href="https://github.com/tonicaparuiz/TFG_2024_Caparros_Ruiz_Antonio" target="_blank"
-                            rel="noopener noreferrer"><i data-lucide="code-2"></i> Ver código</a>
+                            rel="noopener noreferrer" class="btn-outline btn-sm"><i data-lucide="code-2"></i> Ver
+                            código</a>
                     </div>
 
-                </article>
+                </div>
+
+                <a href="https://gameprogresstracker.vercel.app/" target="_blank" rel="noopener noreferrer"
+                    class="project-featured-image" tabindex="-1" aria-hidden="true">
+                    <img src="img/proyectos/gameprogresstracker.png"
+                        alt="Captura de GameProgressTracker: biblioteca de juegos y detalle de una partida"
+                        loading="lazy" width="1198" height="726">
+                </a>
+
+            </article>
+
+            <div class="project-grid">
 
                 <article class="project-card">
 
                     <div class="project-header">
                         <span class="project-icon"><i data-lucide="calendar-check"></i></span>
-                        <span class="project-context">Prácticas · Almerimatik</span>
+                        <span class="project-context">prácticas · almerimatik</span>
                     </div>
 
                     <h3>Gestión de Ausencias</h3>
@@ -434,13 +491,13 @@
                         y administrador, autenticación y API REST interna.
                     </p>
 
-                    <div class="project-tags">
+                    <div class="tags">
                         <span>C#</span>
                         <span>ASP.NET MVC</span>
                         <span>SQL Server</span>
                     </div>
 
-                    <div class="project-links">
+                    <div class="project-foot">
                         <span class="project-private"><i data-lucide="lock"></i> Código privado de empresa</span>
                     </div>
 
@@ -450,7 +507,7 @@
 
                     <div class="project-header">
                         <span class="project-icon"><i data-lucide="test-tube"></i></span>
-                        <span class="project-context">Prácticas · Viewnext</span>
+                        <span class="project-context">prácticas · viewnext</span>
                     </div>
 
                     <h3>Testing automatizado con IA</h3>
@@ -460,13 +517,13 @@
                         para generar casos de prueba y documentación.
                     </p>
 
-                    <div class="project-tags">
+                    <div class="tags">
                         <span>Python</span>
                         <span>Selenium</span>
                         <span>IA Generativa</span>
                     </div>
 
-                    <div class="project-links">
+                    <div class="project-foot">
                         <span class="project-private"><i data-lucide="lock"></i> Código privado de empresa</span>
                     </div>
 
@@ -476,23 +533,23 @@
 
                     <div class="project-header">
                         <span class="project-icon"><i data-lucide="terminal"></i></span>
-                        <span class="project-context">Proyecto personal</span>
+                        <span class="project-context">proyecto personal</span>
                     </div>
 
                     <h3>Este portfolio</h3>
 
                     <p>
-                        Web responsive sin frameworks, con una consola interactiva (botón inferior derecho) que
-                        responde a comandos como <code>whoami</code> o <code>skills</code>.
+                        Web responsive sin frameworks, con una consola interactiva en la portada que responde a
+                        comandos como <code>whoami</code> o <code>skills</code>.
                     </p>
 
-                    <div class="project-tags">
+                    <div class="tags">
                         <span>HTML</span>
                         <span>CSS</span>
                         <span>JavaScript</span>
                     </div>
 
-                    <div class="project-links">
+                    <div class="project-foot">
                         <a href="https://github.com/tonicaparuiz/portfolio-antonio" target="_blank"
                             rel="noopener noreferrer"><i data-lucide="code-2"></i> Ver código</a>
                     </div>
@@ -501,23 +558,26 @@
 
             </div>
 
-            <a href="https://github.com/tonicaparuiz" target="_blank" rel="noopener noreferrer"
-                class="btn-outline more-projects">
-                Ver más en GitHub <i data-lucide="arrow-right" class="btn-icon"></i>
+            <a href="https://github.com/tonicaparuiz" target="_blank" rel="noopener noreferrer" class="more-link">
+                Ver más en GitHub <i data-lucide="arrow-right"></i>
             </a>
 
         </section>
 
+        <!-- ================================================================
+             04 · TECNOLOGÍAS
+             ================================================================ -->
         <section id="skills" class="hidden">
 
-            <h2>Tecnologías</h2>
+            <div class="section-head">
+                <p class="eyebrow"><span>04</span> // tecnologías</p>
+                <h2>Con qué trabajo</h2>
+            </div>
 
-            <div class="skills-grid">
+            <div class="skills-list">
 
                 <div class="tech-group">
-
                     <h3><i data-lucide="server"></i> Backend y Mainframe</h3>
-
                     <div class="tech-badges">
                         <span><i class="devicon-cobol-plain colored"></i> COBOL</span>
                         <span><i data-lucide="file-code" class="tech-icon-lucide"></i> JCL</span>
@@ -529,13 +589,10 @@
                         <span><i class="devicon-php-plain colored"></i> PHP</span>
                         <span><i class="devicon-kotlin-plain colored"></i> Kotlin</span>
                     </div>
-
                 </div>
 
                 <div class="tech-group">
-
                     <h3><i data-lucide="layout"></i> Frontend</h3>
-
                     <div class="tech-badges">
                         <span><i class="devicon-angular-plain colored"></i> Angular</span>
                         <span><i class="devicon-javascript-plain colored"></i> JavaScript</span>
@@ -545,226 +602,157 @@
                         <span><i class="devicon-bootstrap-plain colored"></i> Bootstrap</span>
                         <span><i class="devicon-react-original colored"></i> React</span>
                     </div>
-
                 </div>
 
                 <div class="tech-group">
-
                     <h3><i data-lucide="database"></i> Bases de datos</h3>
-
                     <div class="tech-badges">
                         <span><i data-lucide="database" class="tech-icon-lucide"></i> SQL</span>
                         <span><i data-lucide="database" class="tech-icon-lucide"></i> DB2</span>
                         <span><i class="devicon-microsoftsqlserver-plain colored"></i> SQL Server</span>
                         <span><i class="devicon-mongodb-plain colored"></i> MongoDB</span>
                     </div>
-
                 </div>
 
                 <div class="tech-group">
-
                     <h3><i data-lucide="test-tube"></i> Testing</h3>
-
                     <div class="tech-badges">
                         <span><i class="devicon-selenium-original colored"></i> Selenium WebDriver</span>
                         <span><i class="devicon-selenium-original colored"></i> Selenium IDE</span>
                     </div>
-
                 </div>
 
                 <div class="tech-group">
-
                     <h3><i data-lucide="wrench"></i> Herramientas</h3>
-
                     <div class="tech-badges">
                         <span><i class="devicon-git-plain colored"></i> Git y GitHub</span>
                         <span><i data-lucide="bot" class="tech-icon-lucide"></i> IA Generativa</span>
                         <span><i data-lucide="bar-chart-3" class="tech-icon-lucide"></i> Power BI</span>
                         <span><i class="devicon-markdown-original colored"></i> Markdown</span>
                     </div>
-
                 </div>
 
             </div>
 
         </section>
 
+        <!-- ================================================================
+             05 · FORMACIÓN Y CERTIFICACIONES
+             ================================================================ -->
         <section id="formacion" class="hidden">
 
-            <h2>Formación</h2>
-
-            <div class="education-grid">
-
-                <div class="education-card">
-                    <h3>DAM</h3>
-                    <p><strong>Desarrollo de Aplicaciones Multiplataforma</strong></p>
-                    <p>IES Al-Ándalus (Almería)</p>
-                    <p>TFG: <a href="https://gameprogresstracker.vercel.app/" target="_blank"
-                            rel="noopener noreferrer" class="inline-link">GameProgressTracker</a></p>
-                    <span>2023 - 2024</span>
-                </div>
-
-                <div class="education-card">
-                    <h3>DAW</h3>
-                    <p><strong>Desarrollo de Aplicaciones Web</strong></p>
-                    <p>Medac (Almería)</p>
-                    <span>2021 - 2023</span>
-                </div>
-
-                <div class="education-card">
-                    <h3>Bachillerato</h3>
-                    <p><strong>IES El Palmeral (Vera)</strong></p>
-                    <span>2019 - 2021</span>
-                </div>
-
+            <div class="section-head">
+                <p class="eyebrow"><span>05</span> // formación</p>
+                <h2>Formación y certificaciones</h2>
             </div>
 
-            <h3 class="subsection-title" id="certificaciones">Certificaciones</h3>
+            <div class="education-layout">
 
-            <div class="certifications-grid">
+                <ol class="education-list">
 
-                <div class="card">
-                    <h3>Angular: De cero a experto</h3>
-                    <p>Edición 2025</p>
-                </div>
+                    <li>
+                        <span class="edu-year">2023 — 2024</span>
+                        <div>
+                            <h3>DAM · Desarrollo de Aplicaciones Multiplataforma</h3>
+                            <p>IES Al-Ándalus (Almería)</p>
+                            <p class="edu-extra">TFG: <a href="https://gameprogresstracker.vercel.app/"
+                                    target="_blank" rel="noopener noreferrer">GameProgressTracker</a></p>
+                        </div>
+                    </li>
 
-                <div class="card">
-                    <h3>COBOL Curso Completo</h3>
-                    <p>Empieza a programar ¡Ya!</p>
-                </div>
+                    <li>
+                        <span class="edu-year">2021 — 2023</span>
+                        <div>
+                            <h3>DAW · Desarrollo de Aplicaciones Web</h3>
+                            <p>Medac (Almería)</p>
+                        </div>
+                    </li>
 
-                <div class="card">
-                    <h3>Java 18: Principios SOLID</h3>
-                    <p>Clean Code e Inyección de Dependencias</p>
-                </div>
+                    <li>
+                        <span class="edu-year">2019 — 2021</span>
+                        <div>
+                            <h3>Bachillerato</h3>
+                            <p>IES El Palmeral (Vera)</p>
+                        </div>
+                    </li>
 
-                <div class="card">
-                    <h3>Herramientas de testing para un desarrollador Java</h3>
-                    <p>JUnit, Mockito y TDD</p>
-                </div>
+                </ol>
 
-                <div class="card">
-                    <h3>Curso de JavaScript para principiantes</h3>
-                    <p>Fundamentos básicos de programación</p>
-                </div>
+                <div class="cert-box" id="certificaciones">
 
-                <div class="card">
-                    <h3>Curso de JavaScript intermedio</h3>
-                    <p>Asincronía, DOM y APIs</p>
-                </div>
+                    <h3 class="cert-title"><i data-lucide="badge-check"></i> Certificaciones</h3>
 
-                <div class="card">
-                    <h3>Gestión de documentación técnica</h3>
-                    <p>GitHub y Markdown</p>
+                    <ul class="cert-list">
+                        <li><strong>Angular: De cero a experto</strong><span>Edición 2025</span></li>
+                        <li><strong>COBOL Curso Completo</strong><span>Empieza a programar ¡Ya!</span></li>
+                        <li><strong>Java 18: Principios SOLID</strong><span>Clean Code e Inyección de
+                                Dependencias</span></li>
+                        <li><strong>Herramientas de testing para un desarrollador Java</strong><span>JUnit, Mockito y
+                                TDD</span></li>
+                        <li><strong>Curso de JavaScript para principiantes</strong><span>Fundamentos básicos de
+                                programación</span></li>
+                        <li><strong>Curso de JavaScript intermedio</strong><span>Asincronía, DOM y APIs</span></li>
+                        <li><strong>Gestión de documentación técnica</strong><span>GitHub y Markdown</span></li>
+                    </ul>
+
                 </div>
 
             </div>
 
         </section>
 
+        <!-- ================================================================
+             CONTACTO
+             ================================================================ -->
         <section id="contacto" class="hidden">
 
-            <h2>Contacto</h2>
+            <div class="contact-layout">
 
-            <div class="contact-intro">
-                <div class="contact-availability">
-                    <span class="availability-dot"></span>
-                    Abierto a nuevas oportunidades
-                </div>
-                <p>
-                    ¿Tienes una oportunidad o un proyecto que encaje con mi perfil? Escríbeme por email,
-                    LinkedIn o el formulario y te responderé lo antes posible.
-                </p>
-            </div>
+                <div class="contact-intro">
 
-            <div class="contact-container">
+                    <p class="eyebrow"><span>06</span> // contacto</p>
+                    <h2>¿Hablamos?</h2>
 
-                <div class="contact-info">
+                    <p>
+                        ¿Tienes una oportunidad o un proyecto que encaje con mi perfil? Escríbeme por email,
+                        LinkedIn o el formulario y te responderé lo antes posible.
+                    </p>
 
-                    <a href="mailto:tonicaparrosruiz@gmail.com" class="contact-link-card">
-                        <div class="contact-card">
-                            <div class="contact-icon"><i data-lucide="mail"></i></div>
-                            <div class="contact-card-body">
-                                <h3>Email</h3>
-                                <p>tonicaparrosruiz@gmail.com</p>
-                                <span class="contact-action">Enviar email <i data-lucide="arrow-right"
-                                        class="inline-icon-sm"></i></span>
-                            </div>
-                        </div>
+                    <a href="mailto:tonicaparrosruiz@gmail.com" class="contact-email">
+                        tonicaparrosruiz@gmail.com <i data-lucide="arrow-up-right"></i>
                     </a>
 
-                    <a href="https://www.linkedin.com/in/antonio-caparros-ruiz-648124263/" target="_blank"
-                        rel="noopener noreferrer" class="contact-link-card">
-                        <div class="contact-card">
-                            <div class="contact-icon">
-                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
-                                    fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                                    stroke-linejoin="round" aria-hidden="true">
-                                    <path
-                                        d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z">
-                                    </path>
-                                    <rect width="4" height="12" x="2" y="9"></rect>
-                                    <circle cx="4" cy="4" r="2"></circle>
-                                </svg>
-                            </div>
-                            <div class="contact-card-body">
-                                <h3>LinkedIn</h3>
-                                <p>antonio-caparros-ruiz</p>
-                                <span class="contact-action">Ver perfil <i data-lucide="arrow-right"
-                                        class="inline-icon-sm"></i></span>
-                            </div>
-                        </div>
-                    </a>
-
-                    <a href="https://github.com/tonicaparuiz" target="_blank" rel="noopener noreferrer"
-                        class="contact-link-card">
-                        <div class="contact-card">
-                            <div class="contact-icon">
-                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
-                                    fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                                    stroke-linejoin="round" aria-hidden="true">
-                                    <path
-                                        d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4">
-                                    </path>
-                                    <path d="M9 18c-4.51 2-5-2-7-2"></path>
-                                </svg>
-                            </div>
-                            <div class="contact-card-body">
-                                <h3>GitHub</h3>
-                                <p>github.com/tonicaparuiz</p>
-                                <span class="contact-action">Ver repositorios <i data-lucide="arrow-right"
-                                        class="inline-icon-sm"></i></span>
-                            </div>
-                        </div>
-                    </a>
-
-                    <a href="assets/antonio_caparros_curriculum.pdf" download="Antonio_Caparros_CV.pdf"
-                        class="contact-link-card">
-                        <div class="contact-card">
-                            <div class="contact-icon"><i data-lucide="file-text"></i></div>
-                            <div class="contact-card-body">
-                                <h3>Currículum</h3>
-                                <p>PDF actualizado</p>
-                                <span class="contact-action">Descargar <i data-lucide="arrow-right"
-                                        class="inline-icon-sm"></i></span>
-                            </div>
-                        </div>
-                    </a>
+                    <ul class="contact-links">
+                        <li>
+                            <a href="https://www.linkedin.com/in/antonio-caparros-ruiz-648124263/" target="_blank"
+                                rel="noopener noreferrer"><i class="devicon-linkedin-plain"></i> LinkedIn</a>
+                        </li>
+                        <li>
+                            <a href="https://github.com/tonicaparuiz" target="_blank" rel="noopener noreferrer"><i
+                                    class="devicon-github-original"></i> GitHub</a>
+                        </li>
+                        <li>
+                            <a href="assets/antonio_caparros_curriculum.pdf" download="Antonio_Caparros_CV.pdf"><i
+                                    data-lucide="file-text"></i> Currículum (PDF)</a>
+                        </li>
+                    </ul>
 
                 </div>
 
                 <form action="https://formspree.io/f/xzdqvjbr" method="POST" class="contact-form" id="contact-form">
 
-                    <div class="form-group">
-                        <label for="name">Nombre</label>
-                        <input type="text" id="name" name="name" placeholder="Tu nombre" autocomplete="name"
-                            required>
-                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="name">Nombre</label>
+                            <input type="text" id="name" name="name" placeholder="Tu nombre" autocomplete="name"
+                                required>
+                        </div>
 
-                    <div class="form-group">
-                        <label for="email">Email</label>
-                        <input type="email" id="email" name="email" placeholder="tu@email.com" autocomplete="email"
-                            required>
+                        <div class="form-group">
+                            <label for="email">Email</label>
+                            <input type="email" id="email" name="email" placeholder="tu@email.com"
+                                autocomplete="email" required>
+                        </div>
                     </div>
 
                     <div class="form-group">
@@ -793,63 +781,10 @@
     </main>
 
     <footer>
-
-        <div class="footer-links">
-            <a href="https://www.linkedin.com/in/antonio-caparros-ruiz-648124263/" target="_blank"
-                rel="noopener noreferrer">LinkedIn</a>
-            <a href="https://github.com/tonicaparuiz" target="_blank" rel="noopener noreferrer">GitHub</a>
-            <a href="mailto:tonicaparrosruiz@gmail.com">Email</a>
-        </div>
-
-        <p>© <span id="year">2026</span> Antonio Caparrós · Hecho con HTML, CSS y JavaScript</p>
-
+        <p><span class="prompt">~/</span>antonio-caparros · © <span id="year">2026</span></p>
+        <p class="footer-made">Hecho a mano con HTML, CSS y JavaScript</p>
     </footer>
 
-    <!-- Consola interactiva -->
-    <div id="chat-widget" class="chat-widget" aria-hidden="true">
-
-        <div class="terminal-container" role="dialog" aria-label="Consola del desarrollador">
-
-            <div class="terminal-header">
-                <div class="terminal-dots">
-                    <span class="dot dot-red"></span>
-                    <span class="dot dot-yellow"></span>
-                    <span class="dot dot-green"></span>
-                </div>
-                <div class="terminal-title">antonio@caparros-pc:~</div>
-                <div class="terminal-header-right">bash</div>
-            </div>
-
-            <div class="terminal-body" id="terminal-body">
-                <div class="terminal-output" id="terminal-output">
-                    <div class="terminal-welcome">
-                        <span class="term-green">Antonio Caparrós Ruiz</span> <span class="term-dim">— Portfolio
-                            Terminal v2.0</span><br><br>
-                        Escribe <span class="term-highlight">help</span> para ver los comandos disponibles.<br>
-                        <span class="term-dim">Tip: prueba con "whoami", "skills" o "experience". Usa ↑ ↓ para el
-                            historial y Tab para autocompletar.</span>
-                    </div>
-                </div>
-                <div class="terminal-input-line">
-                    <label for="terminal-input" class="terminal-prompt"><span class="term-green">antonio</span><span
-                            class="term-dim">@</span><span class="term-blue">caparros-pc</span><span
-                            class="term-dim">:~$</span></label>
-                    <input type="text" id="terminal-input" class="terminal-input" autocomplete="off"
-                        autocapitalize="off" spellcheck="false" aria-label="Comando de terminal" placeholder="Escribe un comando y pulsa Enter...">
-                </div>
-            </div>
-
-        </div>
-
-    </div>
-
-    <button id="chat-toggle" class="chat-toggle" aria-label="Abrir consola" aria-expanded="false"
-        aria-controls="chat-widget">
-        <i data-lucide="terminal" class="chat-icon-open"></i>
-        <i data-lucide="x" class="chat-icon-close"></i>
-    </button>
-
-    <script src="https://cdn.jsdelivr.net/npm/particles.js@2.0.0/particles.min.js" defer></script>
     <script src="https://unpkg.com/lucide@1.90.0" defer></script>
     <script src="js/main.js" defer></script>
 

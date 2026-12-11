@@ -293,7 +293,7 @@ if (window.particlesJS && !prefersReducedMotion) {
 <span class="term-green">✔</span> Abierto a nuevas oportunidades`,
 
         skills: () => `<span class="term-magenta">▸ Backend y Mainframe</span>
-  COBOL  JCL  Java  C#  ASP.NET  Python  PHP  Kotlin
+  COBOL  JCL  Java  JavaFX  C#  ASP.NET  Python  PHP  Kotlin
 
 <span class="term-blue">▸ Frontend</span>
   Angular  JavaScript  HTML5  CSS3  SASS  Bootstrap  React
@@ -324,15 +324,21 @@ if (window.particlesJS && !prefersReducedMotion) {
 
         projects: () => `<span class="term-cyan">Proyectos</span>
 <span class="term-dim">──────────────────────────────────────</span>
-<span class="term-bold">01</span> <span class="term-green">Gestión de Ausencias</span>
+<span class="term-bold">01</span> <span class="term-green">GameProgressTracker</span> <span class="term-yellow">[TFG DAM]</span>
+   Java · JavaFX · MongoDB
+   App de escritorio para guardar el progreso de tus videojuegos.
+   Web:    <a href="https://gameprogresstracker.vercel.app/" target="_blank" rel="noopener noreferrer">gameprogresstracker.vercel.app</a>
+   Código: <a href="https://github.com/tonicaparuiz/TFG_2024_Caparros_Ruiz_Antonio" target="_blank" rel="noopener noreferrer">github.com/tonicaparuiz/TFG_2024_Caparros_Ruiz_Antonio</a>
+
+<span class="term-bold">02</span> <span class="term-green">Gestión de Ausencias</span>
    C# · ASP.NET MVC · SQL Server
    App de RR.HH.: vacaciones, bajas y festivos.
 
-<span class="term-bold">02</span> <span class="term-green">Testing automatizado con IA</span>
+<span class="term-bold">03</span> <span class="term-green">Testing automatizado con IA</span>
    Python · Selenium · IA Generativa
    Suites de pruebas funcionales web automatizadas.
 
-<span class="term-bold">03</span> <span class="term-green">Este portfolio</span>
+<span class="term-bold">04</span> <span class="term-green">Este portfolio</span>
    HTML · CSS · JavaScript
    <span class="term-dim">← ¡Estás aquí ahora mismo!</span>
 

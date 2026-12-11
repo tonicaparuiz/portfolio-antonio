@@ -774,13 +774,50 @@ section h2 {
 
 .project-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    grid-template-columns: repeat(3, 1fr);
     gap: 30px;
 }
 
 .project-card {
     display: flex;
     flex-direction: column;
+}
+
+/* Proyecto destacado (TFG): ocupa toda la fila */
+.project-card.featured {
+    grid-column: 1 / -1;
+    border-color: rgba(59, 130, 246, .35);
+    background:
+        linear-gradient(135deg, rgba(59, 130, 246, .12), rgba(59, 130, 246, .02) 60%),
+        var(--card);
+}
+
+.project-card.featured h3 {
+    font-size: 1.6rem;
+}
+
+.project-card.featured > p {
+    max-width: 820px;
+    font-size: 1rem;
+}
+
+.project-badge {
+    background: rgba(59, 130, 246, .15);
+    border: 1px solid rgba(59, 130, 246, .35);
+    color: var(--secondary);
+    padding: 4px 12px;
+    border-radius: 999px;
+    font-weight: 600;
+}
+
+.inline-link {
+    color: var(--secondary);
+    text-decoration: none;
+    font-weight: 500;
+}
+
+.inline-link:hover {
+    text-decoration: underline;
 }
 
 .project-header {
@@ -1512,6 +1549,10 @@ footer {
     .about-container,
     .contact-container {
         grid-template-columns: 1fr;
+    }
+
+    .project-grid {
+        grid-template-columns: repeat(2, 1fr);
     }
 }
 
